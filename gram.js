@@ -171,6 +171,7 @@
   function renderMap() {
     P.setNav('grammar');
     const st = g(), due = dueUnits(), w = wrongKeys().length, nu = nextUnit();
+    const mapLink = `<button class="card tile" data-go="dg/gmap" style="margin-bottom:14px">${P.art('gram', 40)}<span class="tt"><b>문법 전체 지도</b><span>${UNITS.length}단원을 주제별 마인드맵으로 한눈에</span></span><span class="tag">도표</span></button>`;
     const stages = G.stages.map(([sn, name]) => {
       const us = UNITS.filter(u => u.st === sn);
       const live = us.some(ready);
@@ -185,7 +186,7 @@
         }).join('')}</div></section>`;
     }).join('');
     P.app.innerHTML = `
-      <div class="top"><h1>문법</h1></div>
+      ${P.head('문법', `A1–B2 · ${UNITS.length}단원 · 개념 카드와 연습 문제`)}
       <section class="card">
         <div class="stats3">
           <div class="stat lilac"><b>${due.length}</b><span>복습할 단원</span></div>
@@ -200,7 +201,7 @@
         <button class="btn ghost" data-gact="cmp" style="margin-top:10px">헷갈리는 쌍 모아 보기</button>
         ${!st.d ? '<p class="small muted" style="margin:12px 2px 0">처음이라면 진단 테스트로 아는 단원과 약한 단원을 먼저 확인해 보세요. 약 70문제이고, 중간에 그만둬도 푼 만큼 저장돼요.</p>' : nu ? `<p class="small muted" style="margin:12px 2px 0">다음 추천 단원: <b>${esc(U[nu].t)}</b></p>` : ''}
       </section>
-      ${stages}`;
+      ${mapLink}${stages}`;
   }
 
   function cardHtml(u, compact) {
@@ -213,6 +214,10 @@
       ${compact ? '' : `<div class="gsec"><span class="glab">예문 · 눌러서 듣기</span>${c.ex.map(([pl, ko]) => `<button class="gex" data-gsay="${esc(pl)}"><b class="pl">${esc(pl)}</b><span>${esc(ko)}</span></button>`).join('')}</div>`}
       <div class="gsec gpts"><span class="glab">포인트</span><ul>${c.pts.map(p => `<li>${md(p)}</li>`).join('')}</ul></div>`;
   }
+  const diagLinks = id => {
+    const ds = window.PZ_DIAG ? window.PZ_DIAG.forUnit(id) : [];
+    return ds.length ? `<div class="gsec gdiag"><span class="glab">도표로 보기</span><div class="mchips">${ds.map(d => `<button class="mchip go" data-go="dg/${d.id}">${esc(d.t)}</button>`).join('')}</div></div>` : '';
+  };
   function renderUnit(args) {
     P.setNav(null);
     const u = U[args[0]];
@@ -222,8 +227,8 @@
       .map(r => [r, ruleAcc(r), (g().r[r] || []).length]).filter(x => x[1] !== null).sort((a, b) => a[1] - b[1]);
     const weak = rules.filter(x => x[1] < 0.7).slice(0, 3);
     P.app.innerHTML = `
-      <div class="sbar"><button class="iconbtn" data-go="grammar" aria-label="문법 지도로">${P.I.x}</button><h2 style="flex:1">${esc(u.t)}</h2><span class="tag">${u.lv}</span></div>
-      <div class="card gcard">${cardHtml(u)}</div>
+      <div class="sbar"><button class="iconbtn" data-act="back" aria-label="뒤로">${P.I.back}</button><h2 style="flex:1">${esc(u.t)}</h2><span class="tag">${u.lv}</span></div>
+      <div class="card gcard">${cardHtml(u)}${diagLinks(u.id)}</div>
       <section class="card">
         <h2>연습</h2>
         <p class="small muted" style="margin:0 0 12px">${s && s.sess ? `지금까지 ${s.n}문제 · 최근 정답률 ${Math.round(acc * 100)}%${s.step >= 0 ? ` · 다음 복습 ${new Date(s.due).getMonth() + 1}/${new Date(s.due).getDate()}` : ''}` : `문제 ${P.fmtN(u.n)}개 · '섞어서'는 고르기 다음에 직접 쓰기가 나오고, 문장 바꾸기 · 틀린 곳 찾기도 섞여요.`}</p>
@@ -286,7 +291,7 @@
         <div style="margin-top:12px"><button class="btn lilac" data-gact="check">확인</button></div>`}`;
     }
     const fb = done ? `<div class="gfb ${ok ? 'ok' : 'no'}">
-        <b>${ok ? '정답! 🥟' : run.near ? '거의 맞았어요. 특수문자를 확인하세요' : '아쉬워요'}</b>
+        <b>${ok ? `${P.art('pierogi', 26)}정답!` : run.near ? '거의 맞았어요. 특수문자를 확인하세요' : '아쉬워요'}</b>
         ${ok || m === 'err' ? '' : `<div>정답: <b class="pl">${esc(it.a)}</b></div>`}
         <div class="gwhy">${md(it.w)}</div>
         <div class="gfbtn">
@@ -369,25 +374,16 @@
   }
 
   /* ---------------- hooks into the core ---------------- */
-  function homeCard() {
-    const st = g(), due = dueUnits(), w = wrongKeys().length, nu = nextUnit();
+  function homeRow({ row, num }) {
+    const st = g(), due = dueUnits(), w = wrongKeys().length;
     const fresh = !Object.keys(st.u).length && !st.d;
-    return `<section class="card">
-      <h2>오늘의 문법 <span class="tag lilac">${fresh ? '처음이에요' : `오늘 ${st.day.n}문제`}</span></h2>
-      <div class="stats3">
-        <div class="stat lilac"><b>${due.length}</b><span>복습할 단원</span></div>
-        <div class="stat coral"><b>${w}</b><span>오답노트</span></div>
-        <div class="stat butter"><b>${st.day.ok}</b><span>오늘 맞힌 문제</span></div>
-      </div>
-      ${fresh ? '<div class="row2"><button class="btn lilac" data-gs="diag">진단 테스트</button><button class="btn ghost" data-go="gunit/g01">첫 단원 보기</button></div>'
-        : `<div class="row2"><button class="btn lilac" data-gs="today">15문제 풀기</button><button class="btn ghost" data-go="grammar">문법 지도</button></div>${nu ? `<p class="small muted" style="margin:10px 2px 0">다음 추천: ${esc(U[nu].t)}</p>` : ''}`}
-    </section>`;
+    if (fresh) return row('gram', '문법', '진단 테스트로 내 수준부터 확인해요', '<button class="tbtn" data-gs="diag">진단</button>');
+    const done = st.day.n >= 15;
+    return row('gram', '문법', `복습할 단원 ${num(due.length, 1)} · 오답 ${num(w, 1)} · 오늘 ${num(st.day.n)}문제`,
+      `<button class="tbtn sub" data-go="grammar">지도</button>${done ? `<button class="tbtn done" data-gs="today">${P.I.check}끝</button>` : '<button class="tbtn" data-gs="today">풀기</button>'}`);
   }
-  function boxCard() {
-    const n = wrongKeys().length;
-    return `<button class="card" data-gs="wrong" style="display:flex;align-items:center;gap:14px;width:100%;text-align:left" ${n ? '' : 'disabled'}>
-      <span class="emoji">✏️</span><span style="flex:1"><b style="font-family:var(--fk);font-weight:400;font-size:18px;display:block">문법 오답노트</b><span class="small muted">틀린 문법 문제 · 두 번 연속 맞히면 졸업</span></span>
-      <span class="stat ${n ? 'coral' : ''}" style="min-width:56px;padding:6px"><b style="font-size:22px">${n}</b></span></button>`;
+  function boxTile(tile) {
+    return tile(null, 'pencil', '문법 오답노트', '틀린 문법 문제 · 두 번 연속 맞히면 졸업', wrongKeys().length, 'data-gs="wrong"');
   }
   function settingsCard() {
     const n = Object.keys(g().rep).length;
@@ -452,8 +448,8 @@
   (window.PZ_PLUGINS = window.PZ_PLUGINS || []).push({
     nav: [['grammar', 'grammar', ICON, '문법']],
     routes: { grammar: renderMap, gunit: renderUnit, gq: renderRun },
-    home: () => homeCard(),
-    box: () => boxCard(),
+    homeRow: h => homeRow(h),
+    boxTile: t => boxTile(t),
     settings: () => settingsCard(),
     init(core) { P = core; S = core.S; window.__gram = { get run() { return run; }, build, judge, getItem, g }; },
   });

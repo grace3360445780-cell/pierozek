@@ -14,7 +14,7 @@
   const LV = V.levels;
   const PLUG = window.PZ_PLUGINS || [];  // modules loaded before this file (e.g. gram.js)
   const TP = V.topics;
-  const VERSION = '1.3.3';
+  const VERSION = '1.4.0';
 
   /* ---------- utils ---------- */
   const $ = (s, el = document) => el.querySelector(s);
@@ -63,6 +63,55 @@
       ${eyes}${mouth}
     </svg>`;
   }
+
+  /* hand-drawn illustrations in the mascot's style: brown outline, dough / coral / green fills */
+  const ART = (() => {
+    const O = '#4A3A2E', D = '#FFE8C4', D2 = '#F6D7A6', D3 = '#E2B676', C = '#EE6A5E', CK = '#FFB3B3', G = '#2F7D5D', GL = '#CFE8DA';
+    const sw = `stroke="${O}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`;
+    const face = (x, y, s = 1) => `<circle cx="${x - 4 * s}" cy="${y}" r="${1.5 * s}" fill="${O}"/><circle cx="${x + 4 * s}" cy="${y}" r="${1.5 * s}" fill="${O}"/>
+      <path d="M${x - 2.2 * s} ${y + 3 * s}q${2.2 * s} ${2.2 * s} ${4.4 * s} 0" ${sw} fill="none"/>`;
+    const cheeks = (x, y, d = 7) => `<ellipse cx="${x - d}" cy="${y}" rx="2.4" ry="1.5" fill="${CK}" opacity=".9"/><ellipse cx="${x + d}" cy="${y}" rx="2.4" ry="1.5" fill="${CK}" opacity=".9"/>`;
+    const dome = (extra = '') => {
+      let crimp = '';
+      for (let k = 0; k <= 8; k++) {
+        const a = Math.PI * (1 - k / 8);
+        crimp += `<circle cx="${(24 + 17.5 * Math.cos(a)).toFixed(1)}" cy="${(33 - 18 * Math.sin(a)).toFixed(1)}" r="3" fill="${D2}" stroke="${D3}" stroke-width="1.4"/>`;
+      }
+      return `${crimp}<path d="M7 33C7 22 14.5 15 24 15s17 7 17 18c0 2.5-1.6 4-4 4H11c-2.4 0-4-1.5-4-4z" fill="${D}" stroke="${D3}" stroke-width="1.8"/>${extra}`;
+    };
+    return {
+      star: `<path d="M24 6.5l5 10.4 11.4 1.5-8.3 7.9 2.1 11.3L24 32.2l-10.2 5.4 2.1-11.3-8.3-7.9 11.4-1.5z" fill="${D2}" ${sw}/>${face(24, 22, .9)}${cheeks(24, 26, 7.5)}`,
+      dizzy: dome(`<path d="M15.5 27.5a2.4 2.4 0 1 1 2.4 2.4M18 26.2a1 1 0 1 0-1 1" ${sw} fill="none"/><path d="M28.5 27.5a2.4 2.4 0 1 1 2.4 2.4M31 26.2a1 1 0 1 0-1 1" ${sw} fill="none"/>
+        <path d="M21 33q3-2 6 0" ${sw} fill="none"/><path d="M35 9l2-3M39 12l3-1.5M31.5 8l.3-3.2" stroke="${C}" stroke-width="2.2" stroke-linecap="round"/>`),
+      cal: `<rect x="8" y="10" width="32" height="30" rx="6" fill="#fff" ${sw}/><path d="M8 17.5a6 6 0 0 1 6-7.5h20a6 6 0 0 1 6 7.5z" fill="${C}" ${sw}/>
+        <path d="M16 7v6M32 7v6" ${sw}/><path d="M18.5 25.5l11 9M29.5 25.5l-11 9" stroke="${C}" stroke-width="3" stroke-linecap="round"/>`,
+      bubble: `<path d="M10 11h28a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H22l-8 6v-6h-4a5 5 0 0 1-5-5V16a5 5 0 0 1 5-5z" fill="${D}" ${sw}/>
+        <circle cx="16.5" cy="23" r="2.4" fill="${C}"/><circle cx="24" cy="23" r="2.4" fill="${C}"/><circle cx="31.5" cy="23" r="2.4" fill="${C}"/>`,
+      pencil: `<g transform="rotate(-38 24 24)"><rect x="19" y="4" width="10" height="28" rx="2" fill="${C}" ${sw}/><rect x="19" y="4" width="10" height="6" rx="2" fill="${CK}" ${sw}/>
+        <path d="M19 32l5 10 5-10z" fill="${D2}" ${sw}/><path d="M22.6 39.2 24 42l1.4-2.8z" fill="${O}"/><path d="M24 14v15" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".55"/></g>`,
+      flame: `<path d="M24 5c2 7 11 10.5 11 21a11 11 0 0 1-22 0c0-6 3.5-8.5 5-12 1.5 3 2.5 4.5 4 5 .5-5-.5-9 2-14z" fill="${C}" ${sw}/>
+        <path d="M24 24c2.5 3 6 4.5 6 8.5a6 6 0 0 1-12 0c0-3 2.5-5 6-8.5z" fill="${D2}"/>${face(24, 31, .7)}`,
+      pierogi: dome(`${face(24, 27, .95)}${cheeks(24, 30, 8.5)}`),
+      box: `<path d="M9 19h30v17a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4z" fill="${D}" ${sw}/><path d="M7 13.5a2.5 2.5 0 0 1 2.5-2.5h29a2.5 2.5 0 0 1 2.5 2.5V19H7z" fill="${G}" ${sw}/>
+        <path d="M24 23.5v10M19.5 29.5 24 34l4.5-4.5" stroke="${G}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+      cards: `<rect x="13" y="7" width="26" height="30" rx="5" fill="${D2}" ${sw} transform="rotate(8 26 22)"/><rect x="9" y="11" width="26" height="30" rx="5" fill="#fff" ${sw}/>
+        <rect x="9" y="11" width="26" height="8" rx="4" fill="${C}" ${sw}/><path d="M15 26h14M15 32h9" ${sw}/>`,
+      verb: `<rect x="8" y="9" width="32" height="31" rx="6" fill="#fff" ${sw}/><path d="M8 17.5a6 6 0 0 1 6-8.5h20a6 6 0 0 1 6 8.5z" fill="${G}" ${sw}/>
+        <path d="M14 24h8M14 30h8M14 36h8M27 24h7M27 30h7M27 36h7" stroke="${O}" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>`,
+      talk: `<path d="M7 12h22a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4H16l-6 5v-5H7a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4z" fill="#fff" ${sw}/>
+        <path d="M21 22h18a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-1v5l-6-5h-11a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4z" fill="${GL}" ${sw}/><path d="M10 19h15M10 23.5h9" ${sw}/>`,
+      gram: `<path d="M9 8h22l8 8v24a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z" fill="#fff" ${sw}/><path d="M31 8v6a2 2 0 0 0 2 2h6" fill="${D2}" ${sw}/>
+        <rect x="11" y="20" width="9" height="7" rx="2" fill="${GL}" stroke="${O}" stroke-width="1.8"/><rect x="22" y="20" width="12" height="7" rx="2" fill="${D}" stroke="${O}" stroke-width="1.8"/>
+        <rect x="11" y="30" width="9" height="7" rx="2" fill="${D}" stroke="${O}" stroke-width="1.8"/><rect x="22" y="30" width="12" height="7" rx="2" fill="${GL}" stroke="${O}" stroke-width="1.8"/>`,
+      check: `<circle cx="24" cy="24" r="16" fill="${G}" ${sw}/><path d="M16.5 24.5l5 5 10-11" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+    };
+  })();
+  const art = (name, size = 44) => `<span class="art" aria-hidden="true"><svg width="${size}" height="${size}" viewBox="0 0 48 48">${ART[name] || ''}</svg></span>`;
+  I.check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  I.back = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+  // page header used by every tab: title, one-line description, settings button
+  const head = (title, sub = '') => `<div class="top"><div class="grow"><h1>${title}</h1>${sub ? `<div class="sub">${sub}</div>` : ''}</div>
+    <button class="iconbtn" data-go="settings" aria-label="설정">${I.gear}</button></div>`;
 
   function toast(msg, ms = 2200) {
     const t = document.createElement('div');
@@ -457,18 +506,44 @@
   }
 
   /* ---------- router (in memory: the page may run inside a frame that owns the URL) ---------- */
-  let R = { name: 'home', args: [] };
+  let R = { name: 'home', args: [], from: null };
   const route = () => R;
-  function go(h) {
+  const rstr = r => [r.name === 'home' ? '' : r.name, ...r.args].join('/');
+  function go(h, opt = {}) {
     const [name, ...args] = h.split('/');
-    R = { name: name || 'home', args };
+    const prev = R;
+    R = { name: name || 'home', args, from: opt.back ? null : rstr(prev) };
     closeSheet(); render(); window.scrollTo(0, 0);
+    armBack();
   }
+  /* back: tabs return home, other pages return where they came from (Android back button and the ← buttons) */
+  const isTab = n => n === 'home' || n === 'browse' || n === 'box' || PLUG.some(p => (p.nav || []).some(x => x[0] === n));
+  function goBack() {
+    // a tab opened from a sub-page (e.g. mindmap chip -> sentence list) returns there; otherwise tabs go home
+    if (isTab(R.name)) return go(R.from && !isTab(R.from.split('/')[0] || 'home') ? R.from : '', { back: true });
+    const to = R.from && R.from !== rstr(R) ? R.from : '';
+    go(to, { back: true });
+  }
+  // Android: keep one extra history entry so the back button stays inside the app;
+  // on the home screen a first press warns, a second press within 2 s leaves the app.
+  let backArmed = false, backTimer = null;
+  function armBack() {
+    if (backArmed || !backTrap) return;
+    try { history.pushState({ pz: 1 }, ''); backArmed = true; } catch (e) { }
+  }
+  function onPop() {
+    backArmed = false; clearTimeout(backTimer);
+    if ($('#sheet')) { closeSheet(); if (askDone) { const f = askDone; askDone = null; f(false); } return armBack(); }
+    if (R.name !== 'home') { goBack(); return armBack(); }
+    toast('한 번 더 누르면 앱을 나가요', 1900);
+    backTimer = setTimeout(armBack, 2000);   // not pressed again: stay in the app
+  }
+  let backTrap = false;
 
   function setNav(active) {
     if (!active) { nav.classList.add('hide'); app.classList.add('full'); return; }
     nav.classList.remove('hide'); app.classList.remove('full');
-    const items = [['home', '', I.home, '홈'], ['browse', 'browse', I.book, '단어장'], ...PLUG.flatMap(p => p.nav || []), ['box', 'box', I.heart, '복습함'], ['settings', 'settings', I.gear, '설정']];
+    const items = [['home', '', I.home, '홈'], ['browse', 'browse', I.book, '단어장'], ...PLUG.flatMap(p => p.nav || []), ['box', 'box', I.heart, '복습']];
     nav.innerHTML = items.map(([k, h, ic, t]) => `<button data-go="${h}" class="ni ${k === active ? 'on' : ''}" ${k === active ? 'aria-current="page"' : ''}>${ic}<span>${t}</span></button>`).join('');
   }
 
@@ -501,7 +576,7 @@
     const st = streak();
     const started = d.rv > 0;
     const msg = wTotal + vTotal === 0
-      ? (started ? 'Brawo! 오늘 분량을 다 끝냈어요 🎉' : '오늘은 쉬어 가는 날이에요. 단어장을 구경해 볼까요?')
+      ? (started ? 'Brawo! 오늘 분량을 다 끝냈어요' : '오늘은 쉬어 가는 날이에요. 단어장을 구경해 볼까요?')
       : started ? `Super! 오늘 ${fmtN(d.rv)}장 했어요. 조금만 더!` : 'Cześć! 오늘도 같이 외워 볼까요?';
     const known = W.filter((_, i) => status('w' + i) >= 2).length;
 
@@ -521,71 +596,48 @@
     // backup reminder: once there is real progress and no export for 14 days (snooze 7 days)
     const now = Date.now(), DAY = 864e5, nCards = Object.keys(S.c).length;
     const needBk = nCards >= 50 && now - (S.exp || S.reset || 0) > 14 * DAY && now - (S.bkSnooze || 0) > 7 * DAY;
-    const bk = needBk ? `<section class="card bkwarn"><span class="emoji">💾</span><div style="flex:1"><b>기록을 백업해 둘까요?</b><span class="small muted">${S.exp ? `마지막 백업 ${Math.floor((now - S.exp) / DAY)}일 전` : '아직 한 번도 백업하지 않았어요'} · 기록은 이 기기에만 있어요</span></div>
+    const bk = needBk ? `<section class="card bkwarn">${art('box', 46)}<div><b>기록을 백업해 둘까요?</b><span class="small muted">${S.exp ? `마지막 백업 ${Math.floor((now - S.exp) / DAY)}일 전` : '아직 한 번도 백업하지 않았어요'} · 기록은 이 기기에만 있어요</span></div>
       <div class="bkbtns"><button class="tag mint" data-act="export">내보내기</button><button class="tag" data-act="bklater">나중에</button></div></section>` : '';
 
-    // today's cards: unfinished first, finished ones folded into small chips at the bottom
-    const vLearned = VB.filter((_, i) => S.c['v' + i]).length;
-    const cards = [
-      { done: !wTotal, name: '오늘의 단어', go: 'study/words', html: `<section class="card">
-          <h2>오늘의 단어 <span class="tag coral">하루 ${S.set.nw}개</span></h2>
-          <div class="stats3">
-            <div class="stat coral"><b>${wp.nf.length}</b><span>새 단어</span></div>
-            <div class="stat lilac"><b>${wp.nr.length}</b><span>말하기 연습</span></div>
-            <div class="stat mint"><b>${wDue}</b><span>복습</span></div>
-          </div>
-          <button class="btn" data-go="study/words">학습 시작</button>
-        </section>` },
-      { done: !vTotal, name: '동사', go: 'study/verbs', html: `<section class="card">
-          <h2>동사 <span class="tag sky">하루 ${S.set.nv}개</span></h2>
-          <div class="stats3">
-            <div class="stat sky"><b>${vp.nf.length}</b><span>새 동사</span></div>
-            <div class="stat mint"><b>${vDue}</b><span>복습</span></div>
-            <div class="stat butter"><b>${fmtN(vLearned)}</b><span>배운 동사</span></div>
-          </div>
-          <div class="row2">
-            <button class="btn sky" data-go="study/verbs">동사 카드</button>
-            <button class="btn lilac" data-go="quiz">활용 퀴즈</button>
-          </div>
-        </section>` },
+    // today's list: one row per deck; a finished deck shows a check that opens the "more" screen
+    const num = (n, hot) => `<em class="${hot && n ? 'hot' : ''}">${fmtN(n)}</em>`;
+    const startBtn = (go, left) => left ? `<button class="tbtn" data-go="${go}">시작</button>` : `<button class="tbtn done" data-go="${go}">${I.check}끝</button>`;
+    const rows = [
+      todoRow('cards', '단어', `새 ${num(wp.nf.length, 1)} · 말하기 ${num(wp.nr.length)} · 복습 ${num(wDue, 1)}`, startBtn('study/words', wTotal)),
+      todoRow('verb', '동사', `새 ${num(vp.nf.length, 1)} · 복습 ${num(vDue, 1)}`, `<button class="tbtn sub" data-go="quiz">퀴즈</button>${startBtn('study/verbs', vTotal)}`),
     ];
-    if (SN.length) { const sp = sentPlan(); cards.push({ done: !(sp.learn.length + sp.rev.length + sp.nf.length), name: '오늘의 문장', go: 'study/sentences', html: sentCard() }); }
-    const todo = cards.filter(c => !c.done), fin = cards.filter(c => c.done);
-    const finHtml = fin.length ? `<div class="findone">${fin.map(c => `<button class="finchip" data-go="${c.go}"><span>✓</span>${c.name} 끝</button>`).join('')}</div>` : '';
+    if (SN.length) {
+      const sp = sentPlan(), due = sp.learn.length + sp.rev.length;
+      rows.push(todoRow('talk', '문장', `새 ${num(sp.nf.length, 1)} · 복습 ${num(due, 1)}`, startBtn('study/sentences', due + sp.nf.length)));
+    }
+    for (const p of PLUG) if (p.homeRow) rows.push(p.homeRow({ row: todoRow, num }));
 
     app.innerHTML = `
-      <div class="top"><div class="hello">${pierog(72, wTotal + vTotal === 0 && started ? 'joy' : 'happy')}<div class="bubble">${esc(msg)}</div></div></div>
+      <div class="top"><div class="hello grow">${pierog(72, wTotal + vTotal === 0 && started ? 'joy' : 'happy')}<div class="bubble">${esc(msg)}</div></div>
+        <button class="iconbtn" data-go="settings" aria-label="설정">${I.gear}</button></div>
       ${bk}
-      <div class="home-grid">
-        ${todo.map(c => c.html).join('')}
-        ${plugHtml('home')}
-      </div>
-      ${finHtml}
-      <div class="streak" style="margin-top:16px">
-        <div class="card"><span class="emoji">🔥</span><div><div class="big">${st}<span class="small muted"> 일</span></div><div class="small muted">연속 학습</div></div></div>
-        <div class="card"><span class="emoji">🥟</span><div><div class="big">${fmtN(known)}</div><div class="small muted">익힌 단어</div></div></div>
-      </div>
-      <section class="card">
-        <h2>레벨별 진도</h2>
-        <div class="seg">${tabs.map(([k, t]) => `<button class="${homeTab === k ? 'on' : ''}" data-hp="${k}">${t}</button>`).join('')}</div>
-        ${lvHtml}
-        <div class="legend"><span><i style="background:var(--mint)"></i>장기 기억</span><span><i style="background:#A9E5CB"></i>익히는 중</span><span><i style="background:var(--butter)"></i>배우는 중</span></div>
-      </section>`;
+      <div class="home-cols">
+        <div>
+          <section class="card"><h2>오늘 할 일</h2><div class="todo">${rows.join('')}</div></section>
+          ${PLUG.some(p => p.homeRow) ? '' : plugHtml('home')}
+        </div>
+        <div>
+          <div class="minis">
+            <div class="card mini">${art('flame', 40)}<div><div class="big">${st}<span class="small muted"> 일</span></div><div class="small muted">연속 학습</div></div></div>
+            <div class="card mini">${art('pierogi', 40)}<div><div class="big">${fmtN(known)}</div><div class="small muted">익힌 단어</div></div></div>
+          </div>
+          <section class="card">
+            <h2>레벨별 진도</h2>
+            <div class="seg">${tabs.map(([k, t]) => `<button class="${homeTab === k ? 'on' : ''}" data-hp="${k}">${t}</button>`).join('')}</div>
+            ${lvHtml}
+            <div class="legend"><span><i style="background:var(--sec)"></i>장기 기억</span><span><i style="background:var(--sec-m)"></i>익히는 중</span><span><i style="background:var(--dough)"></i>배우는 중</span></div>
+          </section>
+        </div>
+      </div>`;
   }
   let homeTab = 'w';
-  function sentCard() {
-    if (!SN.length) return '';
-    const sp = sentPlan(), due = sp.learn.length + sp.rev.length, tot = due + sp.nf.length;
-    const learned = SN.filter((_, i) => S.c['s' + i]).length;
-    return `<section class="card">
-          <h2>오늘의 문장 <span class="tag butter">하루 ${S.set.ns}개</span></h2>
-          <div class="stats3">
-            <div class="stat butter"><b>${sp.nf.length}</b><span>새 문장</span></div>
-            <div class="stat mint"><b>${due}</b><span>복습</span></div>
-            <div class="stat lilac"><b>${fmtN(learned)}</b><span>배운 문장</span></div>
-          </div>
-          <button class="btn" data-go="study/sentences" ${tot ? '' : 'disabled'}>${tot ? '문장 카드' : '오늘 분량 끝!'}</button>
-        </section>`;
+  function todoRow(icon, title, meta, btns) {
+    return `<div class="trow">${art(icon, 42)}<div class="tt"><b>${title}</b><span>${meta}</span></div><div class="tbtns">${btns}</div></div>`;
   }
 
   /* ---------- study session (spaced repetition) ---------- */
@@ -903,7 +955,7 @@
         if (q.picked !== null) cls = c === x.ans ? 'ok' : (k === q.picked ? 'no' : 'dim');
         return `<button class="choice ${cls}" data-pick="${k}" ${q.picked !== null ? 'disabled' : ''}>${esc(c)}</button>`;
       }).join('')}</div>
-      <div class="fb">${q.picked === null ? '' : (x.choices[q.picked] === x.ans ? '정답! 🥟' : `정답은 <b class="pl">${esc(x.ans)}</b>`)}</div>
+      <div class="fb">${q.picked === null ? '' : (x.choices[q.picked] === x.ans ? `${art('pierogi', 28)}정답!` : `정답은 <b class="pl">${esc(x.ans)}</b>`)}</div>
       ${q.picked !== null ? '<div style="margin-top:8px"><button class="btn lilac" data-act="qnext">다음</button></div>' : ''}`;
   }
   function pick(k) {
@@ -944,10 +996,16 @@
     }
     return res;
   }
+  // open the sentence list filtered by a situation tag or a level (used by the 도표 mindmap)
+  function browseSent(o = {}) {
+    ui.tab = 's'; ui.q = ''; ui.lim = LIM;
+    if (o.tag) { ui.tp = STAGS.indexOf(o.tag); } else { ui.tp = -1; ui.lv = o.lv || 0; }
+    go('browse');
+  }
   function renderBrowse() {
     setNav('browse');
     app.innerHTML = `
-      <div class="top"><h1>단어장</h1></div>
+      ${head('단어장', `단어 ${fmtN(W.length)} · 동사 ${fmtN(VB.length)}${SN.length ? ` · 문장 ${fmtN(SN.length)}` : ''}`)}
       <label class="search">${I.search}<input id="q" type="search" placeholder="폴란드어나 한국어로 찾기" value="${esc(ui.q)}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label>
       <div id="bbody"></div>`;
     updateBrowse();
@@ -983,7 +1041,7 @@
       <div class="listhead"><span class="muted">${searching ? `검색 결과 ${fmtN(res.length)}개` : `${fmtN(res.length)}개`}</span>
         ${!searching && ui.tab === 'w' && ui.tp >= 0 ? `<button class="tag coral" data-go="study/topic/${ui.lv}/${ui.tp}" style="padding:7px 14px;font-size:14px">이 주제 학습하기</button>` : ''}
         ${!searching && isS && ui.tp >= 0 ? `<button class="tag coral" data-go="cram/tag/${ui.tp}" style="padding:7px 14px;font-size:14px">이 상황 카드로 연습</button>` : ''}</div>
-      ${res.length ? `<div class="list">${rows}</div>` : `<div class="empty">${pierog(70, 'sleep')}<p>찾는 단어가 없어요</p></div>`}
+      ${res.length ? `<div class="list cols">${rows}</div>` : `<div class="empty">${pierog(70, 'sleep')}<p>찾는 단어가 없어요</p></div>`}
       ${res.length > ui.lim ? `<button class="more" data-act="more" style="width:100%">더 보기 (${fmtN(res.length - ui.lim)}개 남음)</button>` : ''}`;
   }
 
@@ -1022,17 +1080,15 @@
   /* ---------- review box ---------- */
   function renderBox() {
     setNav('box');
-    const items = [['star', '⭐', '별표', '직접 별표한 단어 · 동사 · 문장'], ['leech', '🌀', '자주 틀린 단어', '두 번 이상 틀린 단어 · 퀴즈에서 자주 틀린 동사'], ['today', '📌', '오늘 틀린 단어', "오늘 '다시'를 누른 단어와 동사"]];
-    if (SN.length) items.push(['sent', '💬', '틀린 문장', "두 번 이상 틀렸거나 오늘 '다시'를 누른 문장"]);
+    const items = [['star', 'star', '별표', '직접 별표한 단어 · 동사 · 문장'], ['leech', 'dizzy', '자주 틀린 단어', '두 번 이상 틀린 단어 · 퀴즈에서 자주 틀린 동사'], ['today', 'cal', '오늘 틀린 단어', "오늘 '다시'를 누른 단어와 동사"]];
+    if (SN.length) items.push(['sent', 'bubble', '틀린 문장', "두 번 이상 틀렸거나 오늘 '다시'를 누른 문장"]);
     app.innerHTML = `
-      <div class="top"><h1>복습함</h1></div>
-      <p class="muted" style="margin:-8px 4px 16px">따로 모아서 한 번 더 보는 곳이에요. 여기서 보는 건 복습 일정에 영향을 주지 않아요.</p>
-      ${items.map(([k, e, t, d]) => {
-        const n = cramIds(k).length;
-        return `<button class="card" data-go="cram/${k}" style="display:flex;align-items:center;gap:14px;width:100%;text-align:left" ${n ? '' : 'disabled'}>
-          <span class="emoji">${e}</span><span style="flex:1"><b style="font-family:var(--fk);font-weight:400;font-size:18px;display:block">${t}</b><span class="small muted">${d}</span></span>
-          <span class="stat ${n ? 'coral' : ''}" style="min-width:56px;padding:6px"><b style="font-size:22px">${n}</b></span></button>`;
-      }).join('')}${plugHtml('box')}`;
+      ${head('복습', '따로 모아 한 번 더 보기 · 복습 일정에는 영향 없음')}
+      <div class="tiles">${items.map(([k, a, t, d]) => tile(`cram/${k}`, a, t, d, cramIds(k).length)).join('')}${PLUG.map(p => (p.boxTile ? p.boxTile(tile) : p.box ? p.box() : '')).join('')}</div>`;
+  }
+  function tile(go, icon, title, desc, n, attr = '') {
+    return `<button class="card tile" ${go ? `data-go="${go}"` : ''} ${attr} ${n ? '' : 'disabled'}>${art(icon, 46)}
+      <span class="tt"><b>${title}</b><span>${desc}</span></span><span class="cnt ${n ? 'on' : ''}">${fmtN(n)}</span></button>`;
   }
 
   /* ---------- settings ---------- */
@@ -1044,7 +1100,7 @@
     setNav('settings');
     const total = Object.keys(S.c).length;
     app.innerHTML = `
-      <div class="top"><h1>설정</h1></div>
+      <div class="top"><button class="iconbtn" data-act="back" aria-label="뒤로">${I.back}</button><div class="grow"><h1>설정</h1></div></div>
       <section class="card">
         <h2 style="margin-bottom:6px">하루 학습량</h2>
         <div class="set"><div class="t"><b>새 단어</b><span>하루에 새로 배울 단어 수</span></div>${stepper('nw', 5, 0, 200)}</div>
@@ -1055,8 +1111,8 @@
       </section>
       <section class="card">
         <h2 style="margin-bottom:6px">학습 범위</h2>
-        <div class="set"><div class="t"><b>레벨</b><span>새 카드를 꺼낼 레벨 (단어 · 동사 · 문장)</span></div>
-          <div style="display:flex;gap:6px">${LV.map((l, i) => `<button class="chip ${S.set.lv[i] ? 'on' : ''}" data-lvl="${i}">${l}</button>`).join('')}</div></div>
+        <div class="set stack"><div class="t"><b>레벨</b><span>새 카드를 꺼낼 레벨 (단어 · 동사 · 문장)</span></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">${LV.map((l, i) => `<button class="chip ${S.set.lv[i] ? 'on' : ''}" data-lvl="${i}">${l}</button>`).join('')}</div></div>
         <div class="set"><div class="t"><b>새 단어 순서</b><span>레벨 안에서 주제 순서대로, 또는 섞어서</span></div>
           <select class="sel" data-sel="order"><option value="level" ${S.set.order === 'level' ? 'selected' : ''}>주제 순서</option><option value="shuffle" ${S.set.order === 'shuffle' ? 'selected' : ''}>섞어서</option></select></div>
       </section>
@@ -1163,7 +1219,7 @@
       const k = ds.star;
       if (S.star[k]) delete S.star[k]; else S.star[k] = 1;
       save(true); t.classList.toggle('on', !!S.star[k]);
-      toast(S.star[k] ? '별표에 담았어요 ⭐' : '별표를 뺐어요', 1200);
+      toast(S.star[k] ? '별표에 담았어요' : '별표를 뺐어요', 1200);
       return;
     }
     if (ds.go !== undefined) { if (t.disabled) return; if (ds.go.startsWith('study') || ds.go.startsWith('cram')) session = null; go(ds.go); return; }
@@ -1194,6 +1250,7 @@
       case 'more': ui.lim += 100; return updateBrowse();
       case 'close': return closeSheet();
       case 'export': return exportData();
+      case 'back': return goBack();
       case 'bklater': S.bkSnooze = Date.now(); save(true); return render();
       case 'import': return $('#file').click();
       case 'extra': S.day.nw = Math.max(0, S.day.nw - 10); save(); session = null; return go('study/words');
@@ -1245,11 +1302,12 @@
   }
   // plugins (grammar module) get a small core API before the first render
   window.PZ = {
-    get S() { return S; }, save, go, route, render, setNav, closeSheet, ask, speak, toast, pierog, esc, fmtN, shuffle, clamp,
+    get S() { return S; }, save, go, goBack, browseSent, route, render, setNav, closeSheet, ask, speak, toast, pierog, art, head, tile, esc, fmtN, shuffle, clamp,
     dayKey, dayStart, today, I, app,
   };
   for (const p of PLUG) if (p.init) p.init(window.PZ);
   render();
+  if (!framed && window.history && history.pushState) { backTrap = true; window.addEventListener('popstate', onPop); armBack(); }
   initSync();
 
   // hooks for automated checks
