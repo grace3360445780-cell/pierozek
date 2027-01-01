@@ -68,10 +68,19 @@
     const score = i => { const acc = ruleAcc(all[i].r); return Math.random() * (1 + 2 * (acc === null ? 0.4 : 1 - acc)) - (recent.has(i) ? 1 : 0); };
     return idx.map(i => [score(i), i]).sort((a, b) => b[0] - a[0]).slice(0, n).map(x => `${uid}:${x[1]}`);
   }
+  // diagnostic: one multiple-choice gap item per unit whose hint does not give the answer away
+  const DLV = ['A1', 'A2', 'B1', 'B2'];
+  function dpick(id) {
+    const all = G.items[id] || [];
+    const bare = x => clean(String(x).replace(/[()]/g, ''));
+    const ok = all.map((it, i) => [it, i]).filter(([it]) => typeOf(it) === 'gap' && it.o && it.o.length >= 2 && !(it.h && bare(it.h) === clean(it.a)));
+    if (ok.length) return `${id}:${ok[Math.floor(Math.random() * ok.length)][1]}`;
+    return U[id].diag ? `${id}:d` : null;
+  }
   function build(kind, arg, gm) {
     const keys = [], ex = new Set();
     const add = list => list.forEach(k => { if (!ex.has(k)) { ex.add(k); keys.push(k); } });
-    let label = '', mode = gm || 'mix', n = 12;
+    let label = '', mode = gm || 'mix', n = 12, stages = null;
     if (kind === 'unit') {
       label = U[arg].t;
       add(pick(arg, mode === 'mix' ? 2 : 0, ex, ['tr', 'err']));
@@ -91,15 +100,20 @@
       const nu = nextUnit();
       if (nu) add(pick(nu, Math.max(4, 15 - keys.length), ex));
     } else if (kind === 'diag') {
-      label = '진단 테스트'; mode = 'choice';
-      UNITS.forEach(u => { if (ready(u)) add(pick(u.id, 2, ex, ['gap'])); else if (u.diag) add([`${u.id}:d`]); });
+      label = arg ? `${arg} 진단` : '진단 테스트'; mode = 'choice';
+      stages = [];
+      (arg ? [arg] : DLV).forEach(lv => {
+        const from = keys.length;
+        REC.filter(id => U[id] && U[id].lv === lv).forEach(id => { const k = dpick(id); if (k) add([k]); });
+        if (keys.length > from) stages.push({ lv, from, to: keys.length });
+      });
     }
     let list = kind === 'diag' ? keys : P.shuffle(keys.slice(0, kind === 'today' ? 15 : keys.length));
     if (kind === 'unit' && mode === 'mix') {  // choices first, then typing, rewrite / find-the-error items at the end
       const sp = list.filter(k => typeOf(getItem(k)) !== 'gap');
       list = [...list.filter(k => typeOf(getItem(k)) === 'gap'), ...sp];
     }
-    return { kind, arg, gm: mode, label, keys: list, at: 0, mode, res: [], picked: null, typed: '', state: 'ask' };
+    return { kind, arg, gm: mode, label, keys: list, at: 0, mode, res: [], picked: null, typed: '', state: 'ask', stages, pause: stages ? { intro: true } : null };
   }
   function modeOf(r, i) {
     const t = typeOf(getItem(r.keys[i]));
@@ -149,11 +163,9 @@
     if (run.kind === 'diag') {
       // "알아요" needs every answer right and at least 2 answers (1 for units with a single hand-written check)
       st.d = st.d || {};
-      for (const u in per) {
-        const need = ready(U[u]) ? 2 : 1;
-        if (per[u][0] < per[u][1]) st.d[u] = 0;
-        else if (per[u][1] >= need) st.d[u] = 1;
-      }
+      for (const u in per) st.d[u] = per[u][0] === per[u][1] ? 1 : 0;
+      const lv = levelScores(run);
+      st.dres = { at: Date.now(), lv: Object.assign({}, (st.dres || {}).lv, lv) };
     } else if (run.kind !== 'quick' && run.kind !== 'wrong') {
       for (const u in per) {
         if (per[u][1] < 3) continue;
@@ -195,11 +207,11 @@
         </div>
         <button class="btn lilac" data-gs="today">오늘의 문법 15문제</button>
         <div class="row2" style="margin-top:10px">
-          <button class="btn ghost" data-gs="diag">${st.d ? '진단 다시 하기' : '진단 테스트'}</button>
+          <button class="btn ghost" ${st.d ? 'data-gact="dpick"' : 'data-gs="diag"'}>${st.d ? '진단 다시 하기' : '진단 테스트'}</button>
           <button class="btn ghost" data-gs="mixed" ${UNITS.filter(u => g().u[u.id] && g().u[u.id].sess).length >= 2 ? '' : 'disabled'}>섞어 풀기</button>
         </div>
         <button class="btn ghost" data-gact="cmp" style="margin-top:10px">헷갈리는 쌍 모아 보기</button>
-        ${!st.d ? '<p class="small muted" style="margin:12px 2px 0">처음이라면 진단 테스트로 아는 단원과 약한 단원을 먼저 확인해 보세요. 약 70문제이고, 중간에 그만둬도 푼 만큼 저장돼요.</p>' : nu ? `<p class="small muted" style="margin:12px 2px 0">다음 추천 단원: <b>${esc(U[nu].t)}</b></p>` : ''}
+        ${!st.d ? '<p class="small muted" style="margin:12px 2px 0">처음이라면 진단 테스트로 아는 단원과 약한 단원을 먼저 확인해 보세요. 레벨마다 10문제쯤이고, 어려우면 중간에 멈출 수 있어요.</p>' : st.dres ? `<p class="small muted" style="margin:12px 2px 0">지난 진단 (${new Date(st.dres.at).getMonth() + 1}/${new Date(st.dres.at).getDate()}): ${DLV.filter(l => st.dres.lv[l]).map(l => `${l} ${st.dres.lv[l][0]}/${st.dres.lv[l][1]}`).join(' · ')}</p>` : ''}${st.d && nu ? `<p class="small muted" style="margin:6px 2px 0">다음 추천 단원: <b>${esc(U[nu].t)}</b></p>` : ''}
       </section>
       ${mapLink}${stages}`;
   }
@@ -250,9 +262,42 @@
   const fullText = it => it.t === 'tr' ? it.a : it.t === 'err' ? it.full : it.s.replace('___', it.a);
   const tokens = s => s.split(' ');
   const bare = t => t.replace(/[.,!?;:]/g, '');
+  function renderDiag() {
+    if (run.pause) {
+      const p = run.pause;
+      P.app.innerHTML = p.intro ? `
+        <div class="sbar"><button class="iconbtn" data-gact="quit" aria-label="그만하기">${P.I.x}</button><h2 style="flex:1">${esc(run.label)}</h2></div>
+        <div class="card gq dintro">${P.pierog(96, 'happy')}
+          <h2>내 문법 수준 알아보기</h2>
+          <ul class="dnote" style="text-align:left">
+            <li>${run.stages.map(s => s.lv).join(' → ')} 순서로, 단원마다 <b>한 문제</b>씩 나와요 (모두 ${run.keys.length}문제).</li>
+            <li>고르면 바로 다음 문제로 넘어가요. 해설은 끝나고 한꺼번에 보여 드려요.</li>
+            <li>모르는 문제는 찍지 말고 <b>모르겠어요</b>를 눌러 주세요. 그래야 결과가 정확해요.</li>
+            ${run.stages.length > 1 ? '<li>어느 레벨이 많이 어려우면 거기서 멈출 수 있어요.</li>' : ''}
+          </ul>
+          <button class="btn lilac" data-gact="dgo">시작하기</button></div>`
+      : `<div class="sbar"><button class="iconbtn" data-gact="quit" aria-label="그만하기">${P.I.x}</button><h2 style="flex:1">${esc(run.label)}</h2></div>
+        <div class="card gq dintro">${P.pierog(96, 'happy')}
+          <h2>${p.lv} ${p.right} / ${p.tot}</h2>
+          <p class="muted" style="margin:0 0 14px">${p.lv}에 아직 연습할 단원이 많아요. 지금은 여기서부터 배우면 돼요.<br>${p.next}는 더 어려워요.</p>
+          <div style="display:grid;gap:10px"><button class="btn lilac" data-gact="dend">여기까지 결과 보기</button><button class="btn ghost" data-gact="dgo">${p.next}도 풀어 보기</button></div></div>`;
+      return;
+    }
+    const key = run.keys[run.at], it = getItem(key);
+    const st = run.stages.find(x => run.at >= x.from && run.at < x.to);
+    if (!run.opts || run.optsFor !== key) { run.opts = P.shuffle([it.a, ...it.o]); run.optsFor = key; }
+    const steps = run.stages.map(x => `<span class="dstage ${x === st ? 'on' : run.at >= x.to ? 'done' : ''}">${run.at >= x.to ? P.I.check : ''}${x.lv}</span>`).join('');
+    P.app.innerHTML = `
+      <div class="sbar"><button class="iconbtn" data-gact="quit" aria-label="그만하기">${P.I.x}</button><div class="prog"><i style="width:${(run.at - st.from) / (st.to - st.from) * 100}%"></i></div><span class="tag">${run.at - st.from + 1}/${st.to - st.from}</span></div>
+      <div class="dstages">${steps}</div>
+      <div class="card gq"><div class="gs">${sentenceHtml(it, '', '')}</div><div class="gko">${esc(it.ko)}</div></div>
+      <div class="choices">${run.opts.map((o, k) => `<button class="choice" data-gp="${k}">${esc(o)}</button>`).join('')}</div>
+      <button class="btn ghost" data-gact="dskip" style="margin-top:10px">모르겠어요</button>`;
+  }
   function renderRun() {
     P.setNav(null);
     if (!run) return P.go('grammar');
+    if (run.kind === 'diag' && run.at < run.keys.length) return renderDiag();
     if (run.at >= run.keys.length) return renderResult();
     const key = run.keys[run.at], it = getItem(key), u = U[key.split(':')[0]];
     const m = modeOf(run, run.at);
@@ -312,8 +357,33 @@
       ${body}${fb}`;
     if ((m === 'input' || m === 'tr') && !done) { const el = document.getElementById('gans'); if (el) el.focus({ preventScroll: true }); }
   }
+  function levelScores(r) {
+    const out = {};
+    (r.stages || []).forEach(st => {
+      const res = r.res.filter(([k]) => { const i = r.keys.indexOf(k); return i >= st.from && i < st.to; });
+      if (res.length) out[st.lv] = [res.filter(x => x[1]).length, res.length];
+    });
+    return out;
+  }
+  function diagAnswer(given) {
+    const key = run.keys[run.at], it = getItem(key);
+    const ok = given !== null && judge(it, given).ok;
+    run.res.push([key, ok ? 1 : 0]);
+    record(key, ok);
+    P.save();
+    run.at++; run.picked = null; run.opts = null;
+    const st = run.stages.find(x => x.to === run.at);
+    if (st && run.at < run.keys.length) {
+      const res = run.res.slice(-(st.to - st.from)), right = res.filter(x => x[1]).length, pct = right / res.length;
+      const next = run.stages[run.stages.indexOf(st) + 1];
+      if (pct < 0.6) run.pause = { lv: st.lv, right, tot: res.length, next: next.lv };
+      else P.toast(`${st.lv} ${right}/${res.length} · 이제 ${next.lv}`, 1600);
+    }
+    renderRun();
+  }
   function answer(given) {
     if (run.state !== 'ask') return;
+    if (run.kind === 'diag') return diagAnswer(given);
     const key = run.keys[run.at], it = getItem(key);
     const j = it.t === 'err' ? { ok: bare(given) === it.x, near: false } : judge(it, given);
     run.near = j.near;
@@ -328,6 +398,7 @@
     finishRun();
     const r = run, right = r.res.filter(x => x[1]).length, tot = r.res.length, pct = tot ? Math.round(right / tot * 100) : 0;
     const wrong = r.res.filter(x => !x[1]).map(x => x[0]);
+    if (r.kind === 'diag') return diagResult(r);
     let extra = '';
     if (r.kind === 'diag') {
       const weak = REC.filter(u => g().d[u] === 0).concat(Object.keys(g().d).filter(u => g().d[u] === 0 && !REC.includes(u)));
@@ -346,6 +417,34 @@
         ${r.kind === 'unit' ? `<button class="btn ghost" data-gs="unit" data-ga="${r.arg}">12문제 더</button>` : ''}
         <button class="btn ghost" data-go="${r.kind === 'unit' || r.kind === 'quick' ? 'gunit/' + r.arg : 'grammar'}">${r.kind === 'unit' || r.kind === 'quick' ? '단원으로' : '문법 지도로'}</button>
       </div>`;
+    run = null;
+  }
+
+  function diagResult(r) {
+    const lv = levelScores(r), lvs = Object.keys(lv);
+    const start = lvs.find(l => lv[l][0] / lv[l][1] < 0.8);
+    const solid = lvs.filter(l => lv[l][0] / lv[l][1] >= 0.8);
+    const stopped = r.stages.length > lvs.length;
+    const head = !lvs.length ? '푼 문제가 없어요'
+      : r.arg ? `${r.arg} ${lv[r.arg][0]} / ${lv[r.arg][1]}`
+      : !start ? `${lvs[lvs.length - 1]}까지 탄탄해요`
+      : solid.length && solid[solid.length - 1] === lvs[lvs.indexOf(start) - 1] ? `${solid[solid.length - 1]}까지 탄탄 · ${start}부터 연습` : `${start}부터 차근차근`;
+    const tested = new Set(r.res.map(([k]) => k.split(':')[0]));
+    const weak = REC.filter(id => tested.has(id) && g().d[id] === 0);
+    const known = REC.filter(id => tested.has(id) && g().d[id] === 1).length;
+    const wrong = r.res.filter(x => !x[1]).map(x => x[0]);
+    const bar = l => { const [a, b] = lv[l], pc = a / b; return `<div class="dlv"><b>${l}</b><i class="gbar"><i style="width:${Math.round(pc * 100)}%;background:${pc >= 0.8 ? 'var(--sec)' : pc >= 0.6 ? 'var(--sec-m)' : 'var(--pri)'}"></i></i><span>${a} / ${b}</span></div>`; };
+    P.app.innerHTML = `
+      <div class="done">${P.pierog(110, start ? 'happy' : 'joy')}<h2>${head}</h2>
+        <p class="muted">${lvs.length ? `알아요 ${known}단원 · 연습할 단원 ${weak.length}개${stopped ? ' · 나머지 레벨은 나중에' : ''}` : ''}</p></div>
+      ${lvs.length ? `<section class="card"><h2 style="margin-bottom:10px">레벨별 결과</h2>${lvs.map(bar).join('')}</section>` : ''}
+      ${weak.length ? `<section class="card"><h2>여기부터 연습해요</h2>
+        <p class="small muted" style="margin:0 0 10px">쉬운 단원부터 순서대로예요. '오늘의 문법'도 이 순서로 나와요.</p>
+        <button class="btn lilac" data-go="gunit/${weak[0]}" style="margin-bottom:12px">첫 단원 시작: ${esc(U[weak[0]].t)}</button>
+        <div class="glist">${weak.map(u => `<button class="gunit" data-go="gunit/${u}"><span class="glv">${U[u].lv}</span><span class="gt"><b>${esc(U[u].t)}</b><span>${esc(U[u].d)}</span></span></button>`).join('')}</div></section>` : ''}
+      ${wrong.length ? `<details class="card dwrong"><summary><h2>틀린 문제 ${wrong.length}개 해설 보기</h2></summary>
+        <div class="list" style="margin-top:10px">${wrong.map(k => { const it = getItem(k); return `<div class="item" data-gsay="${esc(fullText(it))}"><div class="t"><span class="pl">${sentenceHtml(it, it.a, 'ok')}</span><span class="k">${esc(it.ko)}</span><span class="k gwhy">${md(it.w)}</span></div><span class="say">${P.I.speak}</span></div>`; }).join('')}</div></details>` : ''}
+      <div style="display:grid;gap:10px;margin-top:18px"><button class="btn ghost" data-go="grammar">문법 지도로</button></div>`;
     run = null;
   }
 
@@ -422,9 +521,19 @@
     if (d.grepdel) { delete g().rep[d.grepdel]; P.save(); return reportList(); }
     switch (d.gact) {
       case 'check': { const el = document.getElementById('gans'); const v = el ? el.value.trim() : ''; if (!v) return P.toast('답을 입력해 주세요'); run.typed = v; return answer(v); }
+      case 'dgo': run.pause = null; return renderRun();
+      case 'dend': run.keys = run.keys.slice(0, run.at); run.stages = run.stages.filter(x => x.from < run.at); return renderResult();
+      case 'dskip': return answer(null);
+      case 'dpick': {
+        const lv = (g().dres || {}).lv || {};
+        return sheet(`<h2 style="font-size:21px;margin:4px 0 6px">진단 테스트</h2>
+          <p class="small muted" style="margin:0 0 12px">전체를 다시 하거나, 한 레벨만 골라 확인할 수 있어요.</p>
+          <button class="btn lilac" data-gs="diag" style="margin-bottom:10px">전체 진단 (A1부터)</button>
+          <div class="row2">${DLV.map(l => `<button class="btn ghost" data-gs="diag" data-ga="${l}">${l}만${lv[l] ? ` <small class="muted">(${lv[l][0]}/${lv[l][1]})</small>` : ''}</button>`).join('')}</div>`);
+      }
       case 'next': run.at++; run.state = 'ask'; run.picked = null; run.typed = ''; run.near = false; return renderRun();
       case 'quit':
-        if (run && run.res.length) { const r = run; r.keys = r.keys.slice(0, r.at + (r.state === 'ask' ? 0 : 1)); return renderResult(); }
+        if (run && run.res.length) { const r = run; r.keys = r.keys.slice(0, r.kind === 'diag' ? r.at : r.at + (r.state === 'ask' ? 0 : 1)); if (r.stages) r.stages = r.stages.filter(x => x.from < r.keys.length).map(x => ({ ...x, to: Math.min(x.to, r.keys.length) })); return renderResult(); }
         run = null; return P.go('grammar');
       case 'replist': return reportList();
       case 'cmp': return sheet(`<h2 style="font-size:21px;margin:4px 0 10px">헷갈리는 쌍</h2>${G.cmp.map(c => `<div class="gsec"><span class="glab">${esc(c.t)}</span><div class="gtw"><table class="gtab"><tr>${c.h.map(h => `<th>${md(h)}</th>`).join('')}</tr>${c.rows.map(r => `<tr>${r.map(x => `<td>${md(x)}</td>`).join('')}</tr>`).join('')}</table></div></div>`).join('')}`);

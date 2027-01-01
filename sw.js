@@ -1,5 +1,5 @@
 /* offline cache: app files are served from cache first, refreshed in the background */
-const CACHE = 'pierozek-v1.4.0';
+const CACHE = 'pierozek-v1.4.1';
 const FILES = ['./', 'index.html', 'app.js', 'data.js', 'grammar.js', 'gram.js', 'diag.js', 'sent.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 

@@ -394,13 +394,26 @@ select.sel { background: var(--soft); border: 0; border-radius: 12px; padding: 9
 .dtab th:first-child { background: var(--soft); }
 .dswipe { display: none; font-size: 12.5px; color: var(--ink3); text-align: right; margin: -4px 4px 10px; }
 .gtw.dscroll + .dswipe { display: block; }
-.gtab.dtab { min-width: 0; font-size: 13.5px; }
-.dtab th, .dtab td { padding: 7px 8px; }
+.gtab.dtab { min-width: 0; font-size: 13px; }
+.dtab th, .dtab td { padding: 7px 6px; overflow-wrap: normal; }
+.dtab th:first-child, .dtab td:first-child { padding-left: 10px; }
 .dtab th { font-size: 12.5px; }
 .dtab td:first-child { color: var(--sec-t); }
 .dnote { margin: 4px 0 14px; padding-left: 20px; line-height: 1.6; color: var(--ink); }
 .dnote li { margin-bottom: 5px; }
-.dnote b, .mitems b, .dex b, .dn b { color: var(--pri-t); }
+.dnote b, .mitems b, .dlead b { color: var(--ink); font-weight: 800; }
+.dex b, .dn b, .dtab td b { color: var(--pri-t); }
+.dlead { background: var(--sec-s); border-radius: 16px; padding: 14px 16px; margin-bottom: 16px; }
+.dlead > b { display: block; font-family: var(--fk); font-weight: 400; font-size: 17px; color: var(--sec-t); margin-bottom: 6px; }
+.dlead p { margin: 0 0 6px; line-height: 1.65; }
+.dlead p:last-child { margin-bottom: 0; }
+.dtabs { display: flex; gap: 4px; background: var(--soft); border-radius: 14px; padding: 4px; margin-bottom: 10px; overflow-x: auto; }
+.dtabs button { flex: 1 0 auto; font-family: var(--fk); font-size: 15px; color: var(--ink2); padding: 8px 10px; border-radius: 10px; white-space: nowrap; }
+.dtabs button.on { background: var(--card); color: var(--pri-t); box-shadow: 0 2px 0 var(--line); }
+.dpanehead { display: flex; align-items: center; gap: 8px; margin: 2px 2px 8px; }
+.dpanehead span { flex: 1; color: var(--ink2); font-size: 13.5px; }
+.dpane .dtab td:first-child { color: var(--ink); font-weight: 800; }
+.dpane .dtab td:nth-child(2) { color: var(--ink2); white-space: nowrap; }
 .dflow { display: grid; gap: 0; margin-bottom: 14px; }
 .dstep { display: grid; gap: 8px; }
 .dq { background: var(--soft); border: 2px solid var(--line); border-radius: 16px; padding: 12px 14px; font-family: var(--fk); font-size: 16.5px; }
@@ -446,6 +459,37 @@ select.sel { background: var(--soft); border: 0; border-radius: 12px; padding: 9
   .gtab.dtab { font-size: 15px; }
   .dtab th, .dtab td { padding: 9px 12px; }
 }
+.dstack { display: grid; gap: 8px; margin-bottom: 14px; }
+.drow { border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 14px; display: grid; gap: 4px; }
+.drt { font-family: var(--fk); font-size: 16px; color: var(--sec-t); }
+.drt b { color: var(--pri-t); font-weight: 400; }
+.drt .dto { color: var(--pri-t); }
+.drow em { font-style: normal; color: var(--pri-t); font-weight: 800; }
+.drc { display: flex; gap: 10px; line-height: 1.5; }
+.drc > span { flex: none; width: 74px; font-size: 12.5px; color: var(--ink3); padding-top: 2px; }
+.drc > div { flex: 1; min-width: 0; }
+.drc em { font-style: normal; color: var(--pri-t); font-weight: 800; }
+.drc b { color: var(--pri-t); }
+@media (min-width: 700px) { .dstack { grid-template-columns: 1fr 1fr; } }
+/* diagnostic test */
+.dintro { text-align: center; }
+.dintro h2 { margin: 10px 0 8px; }
+.dintro .dnote { margin: 6px 0 16px; }
+.dstages { display: flex; justify-content: center; gap: 6px; margin: 4px 0 12px; }
+.dstage { display: inline-flex; align-items: center; gap: 3px; font-family: var(--fp); font-weight: 800; font-size: 13px; padding: 4px 11px; border-radius: 999px; background: var(--soft); color: var(--ink3); }
+.dstage.on { background: var(--pri-s); color: var(--pri-t); }
+.dstage.done { background: var(--sec-s); color: var(--sec-t); }
+.dstage svg { width: 12px; height: 12px; }
+.dlv { display: grid; grid-template-columns: 38px 1fr 56px; align-items: center; gap: 10px; padding: 6px 0; }
+.dlv b { font-family: var(--fp); font-weight: 900; }
+.dlv span { text-align: right; font-family: var(--fp); font-weight: 800; color: var(--ink2); font-size: 14px; }
+.dlv .gbar { display: block; height: 12px; margin: 0; background: var(--soft); border-radius: 9px; overflow: hidden; }
+.dwrong summary { list-style: none; cursor: pointer; display: flex; align-items: center; }
+.dwrong summary::-webkit-details-marker { display: none; }
+.dwrong summary h2 { margin: 0; flex: 1; }
+.dwrong summary::after { content: '펼치기 ▾'; font-family: var(--fk); font-size: 13px; color: var(--ink2); }
+.dwrong[open] summary::after { content: '접기 ▴'; }
+.dwrong .gwhy { margin-top: 3px; }
 /* tablet (iPad portrait and up): wider page, two columns where lists are long */
 @media (min-width: 700px) {
   .app { max-width: 980px; padding: calc(env(safe-area-inset-top) + 24px) 28px calc(env(safe-area-inset-bottom) + 110px); }

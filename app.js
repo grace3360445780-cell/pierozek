@@ -14,7 +14,7 @@
   const LV = V.levels;
   const PLUG = window.PZ_PLUGINS || [];  // modules loaded before this file (e.g. gram.js)
   const TP = V.topics;
-  const VERSION = '1.4.0';
+  const VERSION = '1.4.1';
 
   /* ---------- utils ---------- */
   const $ = (s, el = document) => el.querySelector(s);

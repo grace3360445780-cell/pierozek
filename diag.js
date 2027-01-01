@@ -46,7 +46,7 @@
   };
 
   const DIAGS = [
-    { id: 'cases', th: 'mind', t: '7격 마인드맵', d: '격마다 질문어 · 쓰임 · 대표 전치사', lv: 'A1–A2', units: ['g01', 'g02', 'g03', 'g04', 'g05', 'g06', 'g07'],
+    { id: 'cases', th: 'mind', mm: 1, t: '7격 마인드맵', d: '격마다 질문어 · 쓰임 · 대표 전치사', lv: 'A1–A2', units: ['g01', 'g02', 'g03', 'g04', 'g05', 'g06', 'g07'],
       blocks: [{ type: 'mind', m: CASES }] },
     { id: 'noun', th: 'table', t: '명사 격변화', d: '성 · 수에 따라 바뀌는 어미', lv: 'A1–B1', units: ['g02', 'g03', 'g04', 'g05', 'g06', 'g10', 'g11'],
       blocks: [
@@ -162,7 +162,7 @@
         ] },
         { type: 'note', items: ['불완료상 짝은 **-chodzić / -jeżdżać**: przychodzić, wychodzić, przyjeżdżać, wyjeżdżać.', 'iść에 접두사가 붙으면 **-jść**: przyjść, wyjść, dojść.'] },
       ] },
-    { id: 'prep', th: 'mind', t: '전치사 × 격 지도', d: '어떤 전치사가 어떤 격을 부르나', lv: 'A1–B1', units: ['g12', 'g13', 'g14'],
+    { id: 'prep', th: 'mind', mm: 1, t: '전치사 × 격 지도', d: '어떤 전치사가 어떤 격을 부르나', lv: 'A1–B1', units: ['g12', 'g13', 'g14'],
       blocks: [
         { type: 'mind', m: { root: '전치사', sub: '뒤에 오는 격', kids: [
           { t: '소유격', s: 'kogo? czego?', go: 'gunit/g03', chips: ['do', 'z (~에서)', 'od', 'bez', 'dla', 'u', 'obok', 'koło', 'podczas', 'według', 'zamiast', 'oprócz', 'mimo'] },
@@ -177,6 +177,199 @@
           ['사람', 'u lekarz|a', 'do lekarz|a', 'od lekarz|a'],
         ] },
         { type: 'note', items: ['**두 격을 쓰는 전치사**: 멈춰 있으면 장소격·기구격, 움직여 가면 목적격.', 'w · na: w domu (장소격) ↔ na pocztę (목적격) · z: z domu (소유격) ↔ z bratem (기구격)', 'nad · pod · przed · za · między: 위치는 기구격 (pod stołem), 그리로 가면 목적격 (pod stół).'] },
+      ] },
+    { id: 'meaning', th: 'mind', sec: 'first', t: '격을 뜻으로 이해하기', d: '격 = 한국어 조사. 해석해 보면 격이 보여요', lv: 'A1–B2', units: ['g01', 'g02', 'g03', 'g04', 'g05', 'g06', 'g07', 'g40'],
+      blocks: [
+        { type: 'lead', t: '폴란드 사람은 표를 외워서 격을 고르지 않아요', p: ['명사가 문장에서 **무슨 역할**을 하는지 느끼고, 그 역할에 맞는 끝을 붙여요. 한국어에서 “버스**로** 가요”, “엄마**에게** 줘요”라고 조사를 고르는 것과 똑같아요.', '그래서 폴란드어 문장을 **한국어로 자연스럽게 해석해 보고, 어떤 조사가 붙는지** 보면 격이 거의 보여요. 격의 끝(-em, -owi, -u…)이 곧 조사예요.'] },
+        { type: 'table', stack: 1, compact: 1, cap: '① 한국어 조사 ↔ 격', head: ['한국어로는', '격', '예'], rows: [
+          ['은/는 · 이/가', '주격', 'Anna pracuje.'],
+          ['을/를', '목적격', 'Mam kaw|ę.'],
+          ['~의 · ~에서(떠나옴) · ~까지 · ~가 없다', '소유격', 'dom brat|a · z Polsk|i · do dom|u · nie mam czas|u'],
+          ['~에게 · ~한테', '여격', 'Daję mam|ie kwiaty.'],
+          ['~(으)로(수단) · ~와 함께 · ~로서', '기구격', 'jadę autobus|em · z brat|em · jestem lekarz|em'],
+          ['~에(머무는 곳) · ~에 대해', '장소격', 'w szkol|e · o prac|y'],
+          ['~아/야 (부를 때)', '호격', 'Mam|o! Kasi|u!'],
+        ] },
+        { type: 'mind', cap: '② 격마다 하나의 그림', m: { root: '격의 그림', sub: '이 그림으로 동사 · 전치사도 설명돼요', kids: [
+          { t: '목적격', s: '직접 닿는 대상 · 향해 가는 곳', go: 'gunit/g02', items: ['동작이 곧바로 닿아요: mam, widzę, kupuję + 목적격', '움직여서 **도착할 곳**: idę na poczt**ę**, jadę w gór**y**', '기다림·부탁이 **향하는 곳**: czekam na autobus, proszę o pomoc', '**맞바꾸는 것**: dziękuję za pomoc (도움에 대한 대가로 감사)'] },
+          { t: '소유격', s: '손에 닿지 않은 것 · 떨어진 것 · 일부', go: 'gunit/g03', items: ['**없어요**: nie mam czas**u**, bez cukr**u**', '**아직 손에 없어요**: szukam prac**y**, potrzebuję pomoc**y**', '**멀리하고 싶어요**: boję się ps**ów**, unikam cukr**u**', '**떨어져 나와요** z · od, **경계까지** do: z dom**u**, do dom**u**', '**일부·양**: trochę wod**y**, dużo ludz**i**, pięć lat'] },
+          { t: '여격', s: '받는 사람 · 느끼는 사람', go: 'gunit/g06', items: ['무엇이 **그 사람에게 가요**: daję mam**ie**, pomagam brat**u** (그에게 도움을 줘요)', '**그 사람이 느껴요**: podoba mi się (나에게 좋게 보여요), smakuje mi', '기분·상태의 주인: zimno mi (나한테 추워요)'] },
+          { t: '기구격', s: '도구 · 함께 · ~로서', go: 'gunit/g05', items: ['**무엇으로**: jadę autobus**em**, piszę długopis**em**', '**누구와 함께** z: z brat**em**', '**무엇으로서** 있다·되다: jestem nauczyciel**em**, został lekarz**em**', '**손에 쥐고 움직이듯**: kieruję zespoł**em**, zajmuję się marketing**iem**', '곁에 **멈춰 있는 위치**: pod stoł**em**, przed dom**em**'] },
+          { t: '장소격', s: '머무는 곳 · 머무는 생각', go: 'gunit/g04', items: ['**머무는 곳**: w szkol**e**, na poczc**ie**, przy oknie', '**생각이 머무는 주제** o: myślę o prac**y**, mówię o tob**ie**', '**악기 위에서** 연주: gram na gitarz**e**', '전치사 없이는 절대 안 써요'] },
+          { t: '주격 · 호격', s: '주인공 · 부르기', go: 'gunit/g07', items: ['**누가** 하나요: **Ania** pracuje.', '**부를 때**: Mamo! Panie profesorze!'] },
+        ] } },
+        { type: 'table', stack: 1, cap: '③ 같은 전치사, 머무르면 ↔ 움직이면', head: ['', '머무름 (어디에?)', '움직임 (어디로?)'], rows: [
+          ['na', 'Jestem na poczc|ie. (장소격)', 'Idę na poczt|ę. (목적격)'],
+          ['w', 'Jestem w gór|ach. (장소격)', 'Jadę w gór|y. (목적격)'],
+          ['pod', 'Kot leży pod stoł|em. (기구격)', 'Kot wchodzi pod stół. (목적격)'],
+          ['przed', 'Czekam przed dom|em. (기구격)', 'Wyjdź przed dom. (목적격)'],
+        ] },
+        { type: 'table', stack: 1, cap: '④ 한국어로는 ‘을/를’인데 다른 격? → 다시 해석해 보기', head: ['폴란드어', '그냥 해석', '그림대로 다시 해석'], rows: [
+          ['pomagać + 여격', '형을 도와요', '형**에게** 도움을 줘요 → 받는 사람'],
+          ['dziękować + 여격', '선생님을 고마워해요', '선생님**께** 감사를 전해요 → 받는 사람'],
+          ['szukać + 소유격', '일을 찾아요', '아직 없는 일을 찾아 헤매요 → 손에 없음'],
+          ['bać się + 소유격', '개를 무서워해요', '개**로부터** 멀어지고 싶어요 → 떨어짐'],
+          ['interesować się + 기구격', '스포츠에 관심 있어요', '스포츠**로** 나를 채워요 → 도구'],
+          ['kierować + 기구격', '팀을 이끌어요', '팀을 핸들처럼 쥐고 움직여요 → 도구'],
+          ['grać w / na', '축구를 해요 / 기타를 쳐요', 'w piłk|ę 놀이 속으로 · na gitarz|e 악기 위에서'],
+        ] },
+        { type: 'note', items: ['**순서**: ① 한국어로 해석해 조사를 본다 → ② 그 조사의 그림에 맞는 격을 고른다 → ③ 느낌과 다르면 동사 × 격 지도에서 확인한다.', '모든 동사가 그림대로 설명되지는 않아요. słuchać muzyki(소유격)처럼 **습관으로 굳은 것**도 있어요. 그런 건 동사 × 격 지도에서 따로 외우면 돼요.', '폴란드 사람도 이 “느낌”은 어릴 때부터 많이 듣고 생긴 거예요. 문장을 소리 내어 많이 읽을수록 빨라져요.'] },
+      ] },
+    { id: 'choose', th: 'flow', sec: 'first', t: '격 고르기 흐름도', d: '전치사 → 동사 → 숫자 → 부정 순서로 확인', lv: 'A2–B1', units: ['g03', 'g02', 'g05', 'g12', 'g14', 'g15', 'g40'],
+      blocks: [
+        { type: 'flow', steps: [
+          { q: '명사 앞에 전치사가 있나요?', yes: { t: '전치사가 격을 정해요', c: 'sec', ex: 'do dom**u** · w dom**u** · z brat**em**', n: '전치사 × 격 지도를 보세요. w · na · pod 등은 머무름/움직임에 따라 달라요.' } },
+          { q: '동사가 정해 둔 격이 있나요? (pomagać, szukać, interesować się…)', yes: { t: '동사가 정한 격', c: 'sec', ex: 'Pomagam mam**ie**. Szukam prac**y**.', n: '동사 × 격 지도를 보세요.' } },
+          { q: '숫자 5 이상이나 dużo · mało · ile 뒤인가요?', yes: { t: '복수 소유격', c: 'pri', ex: 'pięć lat · dużo ludz**i** · ile osób?', n: '2 · 3 · 4는 복수 주격: dwa lata.' } },
+          { q: '부정문의 목적어인가요?', yes: { t: '소유격', c: 'pri', ex: 'Nie mam czas**u**. Nie lubię kaw**y**.', n: '목적격 자리만 바뀌어요. 다른 격은 그대로예요.' } },
+          { q: '동사가 직접 닿는 대상(을/를)인가요?', yes: { t: '목적격', c: 'sec', ex: 'Mam czas. Lubię kaw**ę**.', n: '' } },
+          { q: 'być · zostać 뒤의 명사(직업·신분)인가요?', yes: { t: '기구격', c: 'sec', ex: 'Jestem nauczyciel**em**. Została lekark**ą**.', n: '형용사만 오면 주격: Jestem zmęczony.' } },
+        ], end: { t: '주격 (부를 때는 호격)', c: 'sec', ex: '**Anna** pracuje. · Mam**o**!', n: '문장의 주인공이에요.' } },
+      ] },
+    { id: 'alt', th: 'table', t: '자음 교체', d: 'w Krakowie, o Polsce, studenci… 끝이 바뀌는 규칙', lv: 'A2–B1', units: ['g04', 'g06', 'g10', 'g09'],
+      blocks: [
+        { type: 'table', cap: '장소격 · 여격의 -e 앞에서', head: ['끝', '바뀌면', '예'], rows: [
+          ['-t', '-cie', 'student → o studen|cie'],
+          ['-d', '-dzie', 'woda → w wo|dzie'],
+          ['-r', '-rze', 'teatr → w teat|rze, siostra → sios|trze'],
+          ['-ł', '-le', 'szkoła → w szko|le, stół → na sto|le'],
+          ['-n · -m · -p · -b · -w', '+ie', 'telefon → o telefon|ie, sklep → w sklep|ie, Kraków → w Krakow|ie'],
+          ['-s · -z', '+ie', 'nos → w nos|ie, baza → w baz|ie'],
+          ['-st', '-ście', 'miasto → w mie|ście'],
+          ['-k (여성)', '-ce', 'Polska → w Pol|sce, matka → mat|ce'],
+          ['-g (여성)', '-dze', 'Praga → w Pra|dze, noga → no|dze'],
+          ['-ch (여성)', '-sze', 'mucha → mu|sze'],
+        ] },
+        { type: 'note', items: ['남성·중성 -k · -g · -ch는 바뀌지 않고 **-u**: w parku, na dachu.', '바뀌면서 모음도 변하기도 해요: miasto → w mieście, las → w lesie, sąsiad → o sąsiedzie (a → e).'] },
+        { type: 'table', cap: '남성 사람 복수 (명사 · 형용사)', head: ['끝', '바뀌면', '예'], rows: [
+          ['-t', '-ci', 'student → studen|ci'],
+          ['-d', '-dzi', 'sąsiad → sąsie|dzi'],
+          ['-r', '-rzy', 'aktor → akto|rzy, dobry → dob|rzy'],
+          ['-k', '-cy', 'Polak → Pola|cy, polski → pols|cy'],
+          ['-g', '-dzy', 'kolega → kole|dzy, drogi → dro|dzy'],
+          ['-ch', '-si', 'Czech → Cze|si, cichy → ci|si'],
+          ['-ł', '-li', 'miły → mi|li'],
+          ['-ż', '-zi', 'duży → du|zi'],
+          ['그 밖', '-i', 'nowy → now|i, ładny → ładn|i'],
+        ] },
+        { type: 'note', items: ['이 변화는 **남성 사람**일 때만: studenci ↔ koty, domy (사람이 아니면 그대로 -y).', '소리로 익히면 쉬워요: t → ć, d → dź, r → rz처럼 혀가 앞으로 “부드러워지는” 소리예요.'] },
+      ] },
+    { id: 'conn', th: 'mind', mm: 1, t: '연결어 지도', d: '이유 · 결과 · 조건 · 양보… 문장을 길게 잇기', lv: 'A2–B2', units: ['g17', 'g30', 'g31', 'g38', 'g39'],
+      blocks: [
+        { type: 'mind', m: { root: '연결어', sub: '앞에 거의 항상 쉼표', kids: [
+          { t: '이유', s: '왜냐하면', go: 'gunit/g17', items: ['bo (말할 때) · ponieważ (격식) · dlatego że', 'Nie przyszedłem, **bo** byłem chory.'] },
+          { t: '결과', s: '그래서', go: 'gunit/g17', items: ['więc · dlatego · zatem (격식)', 'Byłem chory, **więc** nie przyszedłem.'] },
+          { t: '대조 · 양보', s: '하지만 · ~인데도', go: 'gunit/g17', items: ['ale · jednak · lecz (격식)', 'chociaż / choć · mimo że', '**Chociaż** padało, poszliśmy na spacer.'] },
+          { t: '조건', s: '만약', go: 'gunit/g30', items: ['jeśli / jeżeli: 실제로 그럴 수 있을 때', '**Jeśli** będzie ładnie, pojedziemy nad morze.', 'gdyby: 사실과 다른 가정 → 조건법', '**Gdybym** miał czas, pojechałbym.'] },
+          { t: '목적', s: '~하려고 · ~하기를', go: 'gunit/g31', items: ['żeby / aby + 부정사: Uczę się, **żeby** pracować w Polsce.', '주어가 다르면 + 과거형: Chcę, **żebyś** przyszedł.'] },
+          { t: '시간', s: '~할 때 · ~하기 전에', go: 'gunit/g17', items: ['kiedy / gdy · zanim · odkąd · dopóki', '**Zanim** wyjdziesz, zadzwoń do mnie.'] },
+          { t: '내용 · 질문 · 설명', s: '~라고 · ~인지 · ~하는', go: 'gunit/g38', items: ['że: Myślę, **że** to dobry pomysł.', 'czy: Nie wiem, **czy** przyjdzie.', 'który: Firma, **w której** pracuję…'] },
+          { t: '말하기 · 쓰기 순서', s: 'B2 말하기 · 이메일', go: 'gunit/g17', items: ['najpierw → potem → następnie → na koniec', 'po pierwsze, po drugie…', 'moim zdaniem · z jednej strony… z drugiej strony… · podsumowując'] },
+        ] } },
+      ] },
+    { id: 'time', th: 'table', t: '시간 표현 지도', d: 'w poniedziałek, w maju, o piątej, za tydzień…', lv: 'A1–A2', units: ['g1t'],
+      blocks: [
+        { type: 'table', cap: '언제? Kiedy?', head: ['', '모양', '예'], rows: [
+          ['요일', 'w + 목적격', 'w poniedziałek, we wtorek, w środ|ę'],
+          ['달 · 해', 'w + 장소격', 'w styczni|u, w maj|u, w 2026 rok|u'],
+          ['계절', '기구격', 'wiosn|ą, lat|em, jesieni|ą, zim|ą'],
+          ['하루 중', '부사', 'rano, po południu, wieczorem, w nocy'],
+          ['날짜', '서수 소유격', 'piąt|ego maja, pierwsz|ego stycznia'],
+          ['시각', 'o + 서수 장소격', 'o piąt|ej, o wpół do szóstej (5:30)'],
+        ] },
+        { type: 'table', stack: 1, cap: '얼마 뒤 · 얼마 전 · 얼마 동안', head: ['', '모양', '예'], rows: [
+          ['지금부터 ~ 뒤에', 'za + 목적격', 'za tydzień, za dwa dni'],
+          ['~ 전에 (과거)', '… temu', 'tydzień temu, dwa lata temu'],
+          ['~ 동안', 'przez + 목적격', 'przez godzin|ę, przez cały dzień'],
+          ['~부터 ~까지', 'od … do + 소유격', 'od poniedziałk|u do piątk|u'],
+          ['~ 후에', 'po + 장소격', 'po prac|y, po obiedzi|e'],
+          ['~ 전에', 'przed + 기구격', 'przed prac|ą, przed obiad|em'],
+          ['~ 안에', 'w ciągu + 소유격', 'w ciągu tygodni|a'],
+          ['(예정) ~ 동안 · ~까지', 'na + 목적격', 'na tydzień, na jutro'],
+          ['매 ~', 'co', 'co tydzień, co miesiąc, co roku'],
+        ] },
+        { type: 'note', items: ['묻는 말: **Kiedy?** 언제 · **O której?** 몇 시에 · **Jak długo?** 얼마나 오래 · **Od kiedy?** 언제부터', '**temu**는 명사 뒤에 와요: tydzień temu (O), temu tydzień (X).'] },
+      ] },
+    { id: 'comp', th: 'table', t: '비교급 · 최상급', d: '-szy, -ejszy, lepszy / najlepszy', lv: 'A2', units: ['g37'],
+      blocks: [
+        { type: 'table', cap: '형용사', head: ['만드는 법', '원급', '비교급', '최상급'], rows: [
+          ['+ szy', 'nowy', 'now|szy', '**naj**nowszy'],
+          ['+ szy', 'stary', 'star|szy', '**naj**starszy'],
+          ['자음 둘 → + iejszy', 'trudny', 'trudn|iejszy', '**naj**trudniejszy'],
+          ['자음 둘 → + iejszy', 'ładny', 'ładn|iejszy', '**naj**ładniejszy'],
+          ['끝이 바뀜', 'drogi', 'droż|szy', '**naj**droższy'],
+          ['-ok- 빠짐', 'wysoki', 'wyż|szy', '**naj**wyższy'],
+          ['불규칙', 'dobry', 'lepszy', 'najlepszy'],
+          ['불규칙', 'zły', 'gorszy', 'najgorszy'],
+          ['불규칙', 'duży', 'większy', 'największy'],
+          ['불규칙', 'mały', 'mniejszy', 'najmniejszy'],
+          ['긴 단어', 'interesujący', 'bardziej ~', 'najbardziej ~'],
+        ] },
+        { type: 'table', cap: '부사', head: ['원급', '비교급', '최상급'], rows: [
+          ['dobrze', 'lepiej', 'najlepiej'],
+          ['źle', 'gorzej', 'najgorzej'],
+          ['dużo', 'więcej', 'najwięcej'],
+          ['mało', 'mniej', 'najmniej'],
+          ['szybko', 'szybc|iej', '**naj**szybciej'],
+          ['często', 'częśc|iej', '**naj**częściej'],
+        ] },
+        { type: 'note', items: ['~보다: **niż** + 주격 또는 **od** + 소유격: Jestem starszy **niż** brat / **od** brata.', '~ 중에서 가장: **z** + 소유격: najlepszy **z** nas.', '남성 사람 복수는 끝이 바뀌어요: lepsi, starsi, młodsi.', '덜 ~한: **mniej** ciekawy, **najmniej** ciekawy.'] },
+      ] },
+    { id: 'formal', th: 'table', t: '격식 표현 · 존댓말', d: 'Pan / Pani, 회사 이메일, 면접', lv: 'A2–B2', units: ['g07', 'g20'],
+      blocks: [
+        { type: 'table', cap: '반말 ↔ 존댓말', head: ['', '반말 (ty)', '존댓말 (Pan / Pani)'], rows: [
+          ['만날 때', 'Cześć!', 'Dzień dobry!'],
+          ['헤어질 때', 'Na razie! / Cześć!', 'Do widzenia!'],
+          ['어디 살아요?', 'Gdzie mieszkasz?', 'Gdzie Pan / Pani mieszka?'],
+          ['도와줄 수 있어요?', 'Możesz mi pomóc?', 'Czy może mi Pan / Pani pomóc?'],
+          ['앉으세요', 'Usiądź.', 'Proszę usiąść.'],
+          ['고마워요', 'Dzięki!', 'Dziękuję bardzo.'],
+          ['여러 명에게', 'Macie pytania?', 'Czy Państwo mają pytania?'],
+        ] },
+        { type: 'note', items: ['**Pan / Pani**를 쓰면 동사는 **3인칭** (on / ona 꼴): Pan mieszka, Pani ma.', '부탁은 **Proszę + 부정사**: Proszę poczekać. Proszę podpisać tutaj.', '직함으로 부르기 (호격): **Panie** profesorze, **Pani** dyrektor.', '반말 제안은 보통 윗사람이나 나이 많은 쪽이 해요: **Mówmy sobie po imieniu.** / **Przejdźmy na ty.**'] },
+        { type: 'table', stack: 1, cap: '회사 이메일', head: ['자리', '표현', '뜻'], rows: [
+          ['첫 줄', 'Szanowna Pani / Szanowny Panie,', '(격식) ~님께'],
+          ['첫 줄', 'Szanowni Państwo,', '(받는 사람을 모를 때)'],
+          ['첫 줄', 'Dzień dobry,', '(덜 격식, 요즘 흔함)'],
+          ['본문', 'W nawiązaniu do ogłoszenia…', '공고와 관련하여…'],
+          ['본문', 'Zwracam się z prośbą o…', '~을 요청드립니다'],
+          ['본문', 'W załączeniu przesyłam CV.', '이력서를 첨부합니다'],
+          ['본문', 'Będę wdzięczna / wdzięczny za odpowiedź.', '답장 주시면 감사하겠습니다'],
+          ['끝', 'Z poważaniem', '(격식) 드림'],
+          ['끝', 'Pozdrawiam serdecznie', '(덜 격식) 인사드립니다'],
+        ] },
+      ] },
+    { id: 'verbs', th: 'table', t: '동사 × 격 지도', d: '이 동사 뒤에는 어떤 격이 올까', lv: 'A2–B2', units: ['g40', 'g03', 'g06', 'g02', 'g05', 'g04'],
+      blocks: [
+        { type: 'tabs', tabs: [
+          { t: '소유격', s: 'kogo? czego? · 손에 닿지 않은 것', go: 'gunit/g03', head: ['동사', '뜻', '예문'], rows: [
+            ['szukać', '찾다', 'Szukam **pracy**.'], ['potrzebować', '필요하다', 'Potrzebuję **pomocy**.'], ['bać się', '무서워하다', 'Boję się **psów**.'],
+            ['słuchać', '듣다', 'Słucham **muzyki**.'], ['uczyć się', '배우다', 'Uczę się **polskiego**.'], ['używać', '쓰다', 'Używam **komputera**.'],
+            ['unikać', '피하다', 'Unikam **cukru**.'], ['wymagać', '필요로 하다', 'To wymaga **czasu**.'], ['dotyczyć', '~에 관한 것이다', 'To dotyczy **umowy**.']] },
+          { t: '여격', s: 'komu? czemu? · 받는 사람 · 느끼는 사람', go: 'gunit/g06', head: ['동사', '뜻', '예문'], rows: [
+            ['pomagać', '돕다', 'Pomagam **mamie**.'], ['dziękować', '감사하다', 'Dziękuję **panu**.'], ['ufać', '신뢰하다', 'Ufam **ci**.'],
+            ['wierzyć', '믿다', 'Wierzę **mu**.'], ['przeszkadzać', '방해하다', 'Nie przeszkadzaj **mi**.'], ['podobać się', '마음에 들다', 'Podoba **mi** się.'],
+            ['smakować', '맛있다', 'Smakuje **mi**.'], ['radzić', '조언하다', 'Radzę **ci** odpocząć.'], ['kibicować', '응원하다', 'Kibicuję **Polsce**.']] },
+          { t: '목적격', s: 'kogo? co? · 직접 닿는 대상 · 향하는 곳', go: 'gunit/g02', head: ['동사', '뜻', '예문'], rows: [
+            ['mieć · znać · lubić', '대부분의 타동사', 'Znam **Annę**.'], ['czekać na', '기다리다', 'Czekam na **autobus**.'], ['prosić o', '부탁하다', 'Proszę o **pomoc**.'],
+            ['pytać o', '묻다', 'Pytam o **drogę**.'], ['dbać o', '챙기다', 'Dbam o **zdrowie**.'], ['przepraszać za', '사과하다', 'Przepraszam za **spóźnienie**.'],
+            ['odpowiadać za', '책임지다', 'Odpowiadam za **sprzedaż**.'], ['ubiegać się o', '지원하다', 'Ubiegam się o **stanowisko**.'], ['liczyć na', '기대하다', 'Liczę na **ciebie**.']] },
+          { t: '기구격', s: 'kim? czym? · 도구 · 함께 · ~로서', go: 'gunit/g05', head: ['동사', '뜻', '예문'], rows: [
+            ['być · zostać', '~이다 · ~이 되다', 'Jestem **studentką**.'], ['interesować się', '관심 있다', 'Interesuję się **sportem**.'], ['zajmować się', '맡다 · 하다', 'Zajmuję się **marketingiem**.'],
+            ['opiekować się', '돌보다', 'Opiekuję się **dzieckiem**.'], ['kierować', '이끌다', 'Kieruję **zespołem**.'], ['posługiwać się', '구사하다', 'Posługuję się **angielskim**.'],
+            ['rozmawiać z', '이야기하다', 'Rozmawiam z **szefem**.'], ['zgadzać się z', '동의하다', 'Zgadzam się z **tobą**.'], ['spotykać się z', '만나다', 'Spotykam się z **klientem**.']] },
+          { t: '장소격', s: 'o kim? o czym? · 늘 전치사와', go: 'gunit/g04', head: ['동사', '뜻', '예문'], rows: [
+            ['myśleć o', '생각하다', 'Myślę o **pracy**.'], ['mówić o', '말하다', 'Mówię o **projekcie**.'], ['marzyć o', '꿈꾸다', 'Marzę o **podróży**.'],
+            ['pamiętać o', '기억하다', 'Pamiętam o **spotkaniu**.'], ['zapomnieć o', '잊다', 'Zapomniałem o **terminie**.'], ['grać na', '연주하다', 'Gram na **gitarze**.'],
+            ['znać się na', '잘 알다', 'Znam się na **finansach**.'], ['zależeć na', '(나에게) 중요하다', 'Zależy mi na **tej pracy**.'], ['uczestniczyć w', '참여하다', 'Uczestniczę w **szkoleniu**.']] },
+        ] },
+        { type: 'table', stack: 1, cap: '목적어가 둘인 동사', head: ['동사', '누구에게 / 누구를', '무엇을', '예'], rows: [
+          ['dawać · mówić', '여격', '목적격', 'Daję mamie kwiaty.'],
+          ['życzyć', '여격', '소유격', 'Życzę ci powodzenia.'],
+          ['uczyć', '목적격', '소유격', 'Uczę dzieci polskiego.'],
+          ['pytać', '목적격', 'o + 목적격', 'Zapytam szefa o urlop.'],
+        ] },
+        { type: 'note', items: ['**부정문이면 목적격 → 소유격**: Mam czas. → Nie mam czasu.', '다른 격 동사는 부정해도 그대로: Nie interesuję się sportem.', '이력서에 자주 나와요: posługiwać się językiem, zajmować się czymś, odpowiadać za coś, kierować zespołem.', '왜 이 격인지 궁금하면 **격을 뜻으로 이해하기**를 보세요.'] },
       ] },
   ];
 
@@ -225,11 +418,14 @@
   const BY = Object.fromEntries(ALL.map(d => [d.id, d]));
 
   /* ---------- renderers ---------- */
-  const tableH = b => `${b.cap ? `<div class="dcap">${esc(b.cap)}</div>` : ''}<div class="gtw"><table class="gtab dtab ${b.head.length >= 5 ? 'wide' : ''}">
+  // stacked rows: for tables with sentences, each row becomes a small card (reads well on a phone)
+  const stackH = b => b.compact ? `${b.cap ? `<div class="dcap">${esc(b.cap)}</div>` : ''}<div class="dstack">${b.rows.map(r => `<div class="drow"><div class="drt">${fm(r[0])} <span class="dto">→ ${esc(r[1])}</span></div><div>${fm(r[2])}</div></div>`).join('')}</div>`
+    : `${b.cap ? `<div class="dcap">${esc(b.cap)}</div>` : ''}<div class="dstack">${b.rows.map(r => `<div class="drow"><div class="drt">${fm(r[0])}</div>${r.slice(1).map((x, i) => `<div class="drc"><span>${esc(b.head[i + 1])}</span><div>${fm(x)}</div></div>`).join('')}</div>`).join('')}</div>`;
+  const tableH = b => b.stack ? stackH(b) : `${b.cap ? `<div class="dcap">${esc(b.cap)}</div>` : ''}<div class="gtw"><table class="gtab dtab ${b.head.length >= 5 ? 'wide' : ''}">
       <tr>${b.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>
       ${b.rows.map(r => `<tr>${r.map((x, i) => i ? `<td>${cell(x)}</td>` : `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table></div><div class="dswipe">옆으로 밀어서 더 보기 →</div>`;
   // keep each form on one line; break only between forms (" / ", ", ")
-  const cell = x => x.split(/(\s*[\/,]\s*)/).map((p, i) => i % 2 ? esc(p) : `<span class="nw">${fm(p)}</span>`).join('');
+  const cell = x => /[.!?]$/.test(x) ? fm(x) : x.split(/(\s*[\/,·]\s*)/).map((p, i) => i % 2 ? esc(p) : `<span class="nw">${fm(p)}</span>`).join('');
   const noteH = b => `<ul class="dnote">${b.items.map(x => `<li>${fm(x)}</li>`).join('')}</ul>`;
   const leafH = (l, lab) => `<div class="dleaf ${l.c}">${lab ? `<span class="dlab">${lab}</span>` : ''}<b>${esc(l.t)}</b>${l.ex ? `<div class="dex">${fm(l.ex)}</div>` : ''}${l.n ? `<div class="dn">${fm(l.n)}</div>` : ''}</div>`;
   const flowH = b => `<div class="dflow">${b.steps.map(s => `
@@ -245,19 +441,28 @@
     const title = n.t ? `<div class="mhead"><b>${esc(n.t)}</b>${n.s ? `<span>${esc(n.s)}</span>` : ''}${n.go && depth === 1 ? `<button class="mgo" data-go="${n.go}">단원 ›</button>` : ''}</div>` : '';
     return `<div class="mnode d${depth}">${title}${items}${chips}${units}${sents}${kids}</div>`;
   }
-  const mindH = b => `<div class="mind"><div class="mroot"><b>${esc(b.m.root)}</b>${b.m.sub ? `<span>${esc(b.m.sub)}</span>` : ''}</div>
+  const mindH = b => `${b.cap ? `<div class="dcap">${esc(b.cap)}</div>` : ''}<div class="mind"><div class="mroot"><b>${esc(b.m.root)}</b>${b.m.sub ? `<span>${esc(b.m.sub)}</span>` : ''}</div>
       <div class="mlist top">${b.m.kids.map(k => nodeH(k, 1)).join('')}</div></div>`;
-  const blockH = b => ({ table: tableH, note: noteH, flow: flowH, mind: mindH }[b.type] || (() => ''))(b);
+  const leadH = b => `<div class="dlead"><b>${esc(b.t)}</b>${b.p.map(x => `<p>${fm(x)}</p>`).join('')}</div>`;
+  // one table per tab (used for 동사 × 격): only one case visible at a time
+  const tabsH = b => `<div class="dtabs" role="tablist">${b.tabs.map((t, i) => `<button class="${i ? '' : 'on'}" data-dtab="${i}" role="tab">${esc(t.t)}</button>`).join('')}</div>
+      ${b.tabs.map((t, i) => `<div class="dpane" data-dpane="${i}" ${i ? 'hidden' : ''}><div class="dpanehead"><span>${esc(t.s)}</span>${t.go ? `<button class="mgo" data-go="${t.go}">단원 ›</button>` : ''}</div>${tableH({ head: t.head, rows: t.rows })}</div>`).join('')}`;
+  const blockH = b => ({ table: tableH, note: noteH, flow: flowH, mind: mindH, lead: leadH, tabs: tabsH }[b.type] || (() => ''))(b);
 
   const tileH = d => `<button class="card tile dtile" data-go="dg/${d.id}">${thumb(d.th)}
       <span class="tt"><b>${esc(d.t)}</b><span>${esc(d.d)}</span></span><span class="tag">${esc(d.lv)}</span></button>`;
   function renderList() {
     P.setNav('diag');
-    P.app.innerHTML = `${P.head('도표', `마인드맵 ${MAPS.length + 2} · 표와 흐름도 ${DIAGS.length - 2}`)}
+    const first = DIAGS.filter(d => d.sec === 'first'), mm = DIAGS.filter(d => d.mm && !d.sec);
+    const ORDER = ['noun', 'adj', 'alt', 'pron', 'verbs', 'conj', 'past', 'aspect', 'num', 'motion', 'comp', 'time', 'formal'];
+    const rest = DIAGS.filter(d => !d.mm && !d.sec).sort((a, b) => (ORDER.indexOf(a.id) + 1 || 99) - (ORDER.indexOf(b.id) + 1 || 99));
+    P.app.innerHTML = `${P.head('도표', `도표 ${ALL.length}개 · 표 · 흐름도 · 마인드맵`)}
+      <div class="shead">먼저 읽기</div>
+      <div class="tiles">${first.map(tileH).join('')}</div>
       <div class="shead">마인드맵</div>
-      <div class="tiles">${[...MAPS, BY.cases, BY.prep].map(tileH).join('')}</div>
+      <div class="tiles">${[...MAPS, ...mm].map(tileH).join('')}</div>
       <div class="shead">표와 흐름도</div>
-      <div class="tiles">${DIAGS.filter(d => d.id !== 'cases' && d.id !== 'prep').map(tileH).join('')}</div>`;
+      <div class="tiles">${rest.map(tileH).join('')}</div>`;
   }
   function renderOne(args) {
     P.setNav(null);
@@ -275,6 +480,13 @@
   const markWide = () => document.querySelectorAll('.dcard .gtw').forEach(w => w.classList.toggle('dscroll', w.scrollWidth > w.clientWidth + 2));
   window.addEventListener('resize', markWide);
   document.addEventListener('click', e => {
+    const tb = e.target.closest('[data-dtab]');
+    if (tb) {
+      const box = tb.closest('.dcard'), i = tb.dataset.dtab;
+      box.querySelectorAll('[data-dtab]').forEach(x => x.classList.toggle('on', x === tb));
+      box.querySelectorAll('[data-dpane]').forEach(x => { x.hidden = x.dataset.dpane !== i; });
+      return markWide();
+    }
     const b = e.target.closest('[data-dsent],[data-dslv]');
     if (!b || !P) return;
     if (b.dataset.dsent) P.browseSent({ tag: b.dataset.dsent }); else P.browseSent({ lv: +b.dataset.dslv });
