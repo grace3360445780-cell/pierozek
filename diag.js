@@ -371,6 +371,49 @@
         ] },
         { type: 'note', items: ['**부정문이면 목적격 → 소유격**: Mam czas. → Nie mam czasu.', '다른 격 동사는 부정해도 그대로: Nie interesuję się sportem.', '이력서에 자주 나와요: posługiwać się językiem, zajmować się czymś, odpowiadać za coś, kierować zespołem.', '왜 이 격인지 궁금하면 **격을 뜻으로 이해하기**를 보세요.'] },
       ] },
+    { id: 'family', th: 'mind', mm: 1, t: '단어 가족 · 접두사의 그림', d: '뿌리 하나 + 접두사 = 새 단어', lv: 'A2–B2', units: ['g27', 'g23'],
+      blocks: [
+        { type: 'lead', t: '뿌리 + 접두사의 그림 = 새 단어', p: ['폴란드어 단어는 **뿌리**(mów- 말하다, pis- 쓰다…)에 **접두사**를 붙여 만든 게 많아요. 접두사마다 공간의 그림이 하나씩 있어요.', '예를 들어 u-mowa는 “말로 정해 둔 것” → **계약**, wy-mowa는 “밖으로 내는 말” → **발음**이에요. 뿌리와 접두사를 알면 처음 보는 단어도 뜻을 짐작할 수 있어요.'] },
+        { type: 'table', stack: 1, compact: 1, cap: '① 접두사의 그림', head: ['접두사', '그림', '예'], rows: [
+          ['do-', '~까지 닿기 · 더하기', 'dojść 도착하다 · dopisać 덧붙여 쓰다 · dopłata 추가 요금'],
+          ['od-', '떨어져 나가기 · 되돌리기', 'odejść 떠나다 · oddać 돌려주다 · odpowiedź 대답'],
+          ['pod-', '아래에서 · 가까이 다가가기', 'podejść 다가가다 · podpis 서명 · podanie 지원서'],
+          ['prze-', '가로질러 넘어가기', 'przejść 건너다 · przetłumaczyć 번역하다 · przerwa 쉬는 시간'],
+          ['przy-', '다가와 붙기', 'przyjść 오다 · przypomnieć 떠올리게 하다 · przykleić 붙이다'],
+          ['roz-', '사방으로 퍼지기 · 풀기', 'rozdać 나눠 주다 · rozpakować 짐을 풀다 · rozwiązanie 해결'],
+          ['u-', '떨어져 나가기 · 마무리', 'uciec 도망가다 · umowa 계약'],
+          ['w(e)-', '안으로', 'wejść 들어가다 · wpisać 써넣다 · wpływ 영향'],
+          ['wy-', '밖으로 · 끝까지', 'wyjść 나가다 · wymowa 발음 · wydać 쓰다, 출판하다 · wypić 다 마시다'],
+          ['z(e)-', '아래로 · 한데 모으기', 'zejść 내려가다 · zebranie 회의 · zjeść 다 먹다'],
+          ['za-', '미리 · 시작 · 뒤로 넘어가기', 'zamówić 주문하다 · zacząć 시작하다 · zapisać się 등록하다'],
+          ['na-', '위에 · 가득 채우기', 'nalać 따르다 · najeść się 배불리 먹다 · napisać 다 쓰다'],
+          ['po-', '잠깐 · 출발', 'poczekać 잠깐 기다리다 · popracować 한동안 일하다 · pójść 가다'],
+          ['współ-', '함께', 'współpraca 협력 · współpracownik 동료'],
+        ] },
+        { type: 'mind', cap: '② 단어 가족', m: { root: '뿌리', sub: '한 뿌리에서 갈라진 단어들', kids: [
+          { t: 'mów-', s: '말하다', items: ['mówić 말하다 · **roz**mowa 대화 · **roz**mawiać 대화하다', '**u**mowa 계약 · **wy**mowa 발음', '**za**mówić 주문하다 · **za**mówienie 주문', '**od**mówić 거절하다 · **na**mówić 설득하다'] },
+          { t: 'pis-', s: '쓰다', items: ['pisać 쓰다 · **na**pisać 다 쓰다 · pismo 문서, 글씨', '**pod**pis 서명 · **o**pis 설명 · **prze**pis 레시피, 규정', '**za**pisać się 등록하다 · **wy**pisać receptę 처방전을 써 주다'] },
+          { t: 'prac-', s: '일', items: ['praca 일 · pracować 일하다 · pracownik 직원', 'pracodawca 고용주 · **współ**praca 협력', '**o**pracować (계획·문서를) 만들다'] },
+          { t: 'da-', s: '주다', items: ['dać 주다 · **od**dać 돌려주다 · **do**dać 더하다', '**s**przedać 팔다 · **wy**dać 쓰다, 출판하다', '**po**dać 건네다 · **po**danie 지원서 · **za**danie 과제'] },
+          { t: 'chodz- · jść', s: '가다', items: ['**w**ejście 입구 · **wy**jście 출구 · **prze**jście 건널목', '**przy**chodnia 동네 병원 · **do**chód 소득', '**wy**chodzić 나가다 · **przy**chodzić 오다'] },
+          { t: 'ucz- · uk-', s: '배우다', items: ['uczyć 가르치다 · uczyć się 배우다 · **na**uczyć się 다 익히다', 'uczeń 학생 · **na**uczyciel 선생님', '**na**uka 배움, 학문 · uczelnia 대학'] },
+          { t: 'sta-', s: '서다 · 놓다', items: ['stanowisko 직위 · **wy**stawa 전시회 · **u**stawa 법률', '**do**stać 받다 · **w**stać 일어나다 · **prze**stać 그만두다'] },
+        ] } },
+        { type: 'note', items: ['접두사가 붙은 동사는 대부분 **완료상**이에요: pisać → napisać, czytać → przeczytać.', '그림이 모든 단어에 딱 맞지는 않아요. 뜻을 **짐작하는 도구**로 쓰고, 정확한 뜻은 단어장에서 확인하세요.', '새 단어를 볼 때 “뿌리가 뭘까? 접두사 그림은?” 하고 나눠 보면 훨씬 오래 기억돼요.'] },
+      ] },
+    { id: 'aspect2', th: 'table', t: '상은 영상과 사진', d: '불완료상 = 과정을 찍은 영상, 완료상 = 결과 사진', lv: 'A2–B1', units: ['g23', 'g24', 'g22'],
+      blocks: [
+        { type: 'lead', t: '불완료상은 영상, 완료상은 사진', p: ['**불완료상**은 동작이 흘러가는 모습을 찍은 **영상**이에요. 하고 있는 중, 여러 번, 얼마나 오래 했는지를 보여줘요.', '**완료상**은 일이 끝난 순간을 찍은 **사진 한 장**이에요. 다 했다, 해낼 것이다, 그 결과를 보여줘요.'] },
+        { type: 'table', stack: 1, cap: '같은 장면, 영상 ↔ 사진', head: ['장면', '영상 (불완료상)', '사진 (완료상)'], rows: [
+          ['편지', 'Pisałam list. 편지를 쓰고 있었어요', 'Napisałam list. 편지를 다 썼어요'],
+          ['책', 'Czytałem książkę. 책을 읽었어요 (읽는 모습)', 'Przeczytałem książkę. 책을 끝까지 읽었어요'],
+          ['반복 ↔ 한 번', 'Codziennie robię zakupy. 매일 장을 봐요', 'Jutro zrobię zakupy. 내일 장을 볼게요'],
+          ['배경 + 사건', 'Kiedy jadłam obiad, … 점심을 먹고 있을 때 (배경 영상)', '… zadzwonił telefon. 전화가 울렸어요 (한 장면)'],
+          ['미래', 'Będę się uczyć cały dzień. 하루 종일 공부할 거예요', 'Nauczę się tego. 이걸 꼭 익힐 거예요'],
+          ['질문', 'Czytałeś tę książkę? 그 책 읽어 본 적 있어?', 'Przeczytałeś już? 다 읽었어?'],
+        ] },
+        { type: 'note', items: ['**지금**은 찍고 있는 영상이라 불완료상만 돼요. 완료상의 현재형은 미래 뜻: napiszę = 쓸게요.', '짝 만드는 법 세 가지: **접두사** pisać → napisać, robić → zrobić · **모양 바꾸기** kupować → kupić, dawać → dać · **다른 단어** brać → wziąć, mówić → powiedzieć', '“얼마나 오래(przez godzinę, cały dzień)”가 붙으면 영상(불완료상), “다 · 벌써(już)”가 어울리면 사진(완료상)이에요.', '규칙으로 확인하고 싶으면 **상(相) 고르기** 흐름도를 보세요.'] },
+      ] },
   ];
 
   /* ---------- mindmaps built from app data ---------- */
@@ -454,7 +497,7 @@
   function renderList() {
     P.setNav('diag');
     const first = DIAGS.filter(d => d.sec === 'first'), mm = DIAGS.filter(d => d.mm && !d.sec);
-    const ORDER = ['noun', 'adj', 'alt', 'pron', 'verbs', 'conj', 'past', 'aspect', 'num', 'motion', 'comp', 'time', 'formal'];
+    const ORDER = ['noun', 'adj', 'alt', 'pron', 'verbs', 'conj', 'past', 'aspect', 'aspect2', 'num', 'motion', 'comp', 'time', 'formal'];
     const rest = DIAGS.filter(d => !d.mm && !d.sec).sort((a, b) => (ORDER.indexOf(a.id) + 1 || 99) - (ORDER.indexOf(b.id) + 1 || 99));
     P.app.innerHTML = `${P.head('도표', `도표 ${ALL.length}개 · 표 · 흐름도 · 마인드맵`)}
       <div class="shead">먼저 읽기</div>
